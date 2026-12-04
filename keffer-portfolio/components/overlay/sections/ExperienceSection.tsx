@@ -1,6 +1,6 @@
 "use client";
 
-// Experience — "sky strips". The six entries stand as a colonnade of tall,
+// Experience — "sky strips". The five entries stand as a colonnade of tall,
 // narrow mounted sky prints of different widths (reference e11): roles and
 // research in blue sky, the organisations beyond the work in the same skies
 // printed mono, so the grouping reads from tone. Opening a strip widens it and
@@ -31,7 +31,6 @@ const sky = (n: number) => SKY_PHOTOS_FULL.find((p) => p.endsWith(`/sky-${n}.jpg
 const PRINT: Record<string, { src: string; pos: string; w: number }> = {
   "ai-research": { src: sky(8), pos: "40% 30%", w: 96 },
   caia: { src: sky(15), pos: "38% 50%", w: 64 },
-  "blockchain-berkeley": { src: sky(6), pos: "50% 40%", w: 78 },
   eel: { src: sky(17), pos: "8% 50%", w: 70 },
   nscc: { src: sky(9), pos: "62% 60%", w: 110 },
   duke: { src: sky(4), pos: "55% 50%", w: 84 },

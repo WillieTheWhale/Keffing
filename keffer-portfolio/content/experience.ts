@@ -1,5 +1,4 @@
-// The Experience section's six entries (ExperienceSection.tsx), newest first
-// except the wave maker, which sits ahead of Blockchain at Berkeley by choice.
+// The Experience section's five entries (ExperienceSection.tsx), newest first.
 // Roles and dates follow LinkedIn (October 2026); the wave maker's details
 // come from its repository (adrhito/wavemaker-f25). Where a source gives no
 // field, it is left out rather than guessed. Entries with a case file have
@@ -71,18 +70,6 @@ export const experienceEntries: ExperienceEntry[] = [
     host: "github",
     logo: withBase("/assets/logos/eel.jpg"),
     caseFile: "/work/eel",
-  },
-  {
-    id: "blockchain-berkeley",
-    org: "Blockchain at Berkeley",
-    mark: "Blockchain",
-    role: "Analyst",
-    when: "Jun – Aug 2026",
-    kind: "org",
-    line: "Analyst on the prediction-markets team.",
-    tags: [],
-    url: "https://blockchain.studentorg.berkeley.edu/",
-    host: "blockchain at berkeley",
   },
   {
     id: "nscc",
