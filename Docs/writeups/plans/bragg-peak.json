@@ -1,0 +1,80 @@
+{
+  "id": "bragg-peak",
+  "title": "Bragg Peak",
+  "about": "research software that simulates the Bragg peak of a proton beam and trains a machine-learning model to predict the dose faster; William forked it from the Natural Sciences Computing Club's repo and built it out",
+  "sections": [
+    {
+      "key": "summary",
+      "label": "is the two-sentence summary on the project's card, read before anything else",
+      "words": 30,
+      "notes": [
+        "research software that simulates where a proton beam drops its energy, and trains a model to predict that dose faster than a full simulation",
+        "the failures are written up as carefully as the results",
+        "research only, with no clinical claims"
+      ],
+      "opens": true,
+      "notes_r1": [
+        "research software that simulates where a proton beam drops its energy, and trains a model to predict that dose faster than a full simulation",
+        "it writes up what didn't work as carefully as what did; research only, with no clinical claims"
+      ]
+    },
+    {
+      "key": "hook",
+      "label": "opens the writeup: what the Bragg peak is and what the project does",
+      "words": 85,
+      "notes": [
+        "a proton beam drops most of its energy right near the end of its path, in a sharp spike called the Bragg peak",
+        "that spike is why proton therapy can hit a tumour while sparing the tissue around it",
+        "Bragg Peak is research software that simulates that spike and trains a model to predict the dose faster than a full physics simulation",
+        "it began as the Natural Sciences Computing Club's Bragg Peak repo, which I forked and built on in July 2026"
+      ],
+      "opens": true
+    },
+    {
+      "key": "how",
+      "label": "explains the two layers: the physics engine and the learned model",
+      "words": 100,
+      "notes": [
+        "the project has two layers: a physics engine and a learned model",
+        "the physics engine works out how protons slow down, simulates their random paths, and can run Geant4 through OpenGATE, the standard high-detail simulator, as a reference",
+        "the project's own simulator matches Geant4's range to within 0.1 mm at 150 and 200 MeV, and runs about 14 to 21 times faster",
+        "the learned model, BraggTransporter, starts from a physics estimate and uses a transformer to predict the dose, with an uncertainty for each prediction"
+      ]
+    },
+    {
+      "key": "claims",
+      "label": "explains the three claims and which ones held up",
+      "words": 100,
+      "notes": [
+        "I split the goal into three claims and tested each one on its own",
+        "claim A: give the same answer as the full simulation, faster. Achieved in 1-D, where 96.8% of points pass a standard dose check against the physics engine",
+        "claim B: beat the full simulation against real measurements. Not achieved, because I had no measured beam data",
+        "claim C: know when it might be wrong, with calibrated uncertainty. Achieved in 1-D"
+      ]
+    },
+    {
+      "key": "end",
+      "label": "ends the writeup with the failures and how it was built",
+      "words": 85,
+      "notes": [
+        "the report writes up the failures too: taking out the physics estimate made the model collapse, from 96% to 16% on the dose check, and a simple 1-D convolution beat the transformer on sharp edges in all 3 seeds",
+        "in 3-D, the first overnight run on cloud GPUs did not beat recent published results; a later audit found the same patients in both the training and the validation data, so the later 3-D numbers don't count as results",
+        "Codex, an AI coding agent, wrote most of the code, and I directed and reviewed it",
+        "it is research software only, with no clinical claims"
+      ],
+      "notes_r1": [
+        "the failures are written up too: taking out the physics estimate made the model collapse, from 96% to 16% on that dose check, and a simple 1-D convolution beat the transformer on sharp edges in all 3 seeds",
+        "in 3-D, the first overnight cloud run did not beat recent published results, and a later audit found the same patients in both the training and the validation data, so I don't count the later 3-D numbers as results",
+        "Codex wrote most of the code, with me directing and reviewing it"
+      ]
+    },
+    {
+      "key": "cap-curve",
+      "label": "is the caption under a plot from the physics engine",
+      "words": 22,
+      "notes": [
+        "output from the physics engine for a 150 MeV beam in water: the dose rises slowly, then spikes near 16 cm, while the proton energy falls to zero"
+      ]
+    }
+  ]
+}

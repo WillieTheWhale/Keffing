@@ -1,0 +1,12 @@
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+loaded in 1.3s
+1 / 10  unc-qwen.search.r2 k=0  6.2s
+2 / 10  unc-qwen.search.r2 k=1  6.5s
+3 / 10  unc-qwen.search.r2 k=2  11.0s
+4 / 10  unc-qwen.search.r2 k=3  12.9s
+5 / 10  unc-qwen.search.r2 k=4  11.1s
+6 / 10  unc-qwen.cap-chart.r2 k=0  7.9s
+7 / 10  unc-qwen.cap-chart.r2 k=1  9.5s
+8 / 10  unc-qwen.cap-chart.r2 k=2  8.4s
+9 / 10  unc-qwen.cap-chart.r2 k=3  9.2s
+10 / 10  unc-qwen.cap-chart.r2 k=4  8.7s

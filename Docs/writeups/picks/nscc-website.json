@@ -1,0 +1,7 @@
+{
+  "summary": {"from": "nscc-website.summary", "k": 3, "first_paragraph": true},
+  "hook": {"from": "nscc-website.hook", "k": 3},
+  "how": {"from": "nscc-website.how", "k": 3},
+  "end": {"from": "nscc-website.end", "k": 2},
+  "cap-home": {"from": "nscc-website.cap-home", "k": 0, "first_paragraph": true}
+}

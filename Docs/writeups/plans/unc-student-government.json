@@ -1,0 +1,47 @@
+{
+  "id": "unc-student-government",
+  "title": "UNC Student Government",
+  "about": "the website of UNC Chapel Hill's undergraduate Student Government Executive Branch, where William is head of web development",
+  "sections": [
+    {
+      "key": "summary",
+      "label": "is the two-sentence summary on the project's card, read before anything else",
+      "words": 35,
+      "notes": [
+        "the website of UNC's Student Government Executive Branch, executivebranch.unc.edu, hosted on UNC's own OpenShift cloud",
+        "I'm head of web development: I built the 2025–26 site and keep its deployment running"
+      ],
+      "opens": true
+    },
+    {
+      "key": "hook",
+      "label": "opens the writeup: the role and the site",
+      "words": 80,
+      "notes": [
+        "since August 2025 I've been head of web development for UNC's undergraduate Student Government Executive Branch",
+        "the site, executivebranch.unc.edu, changes with each administration",
+        "in January 2026 I rebuilt it for the Alvarez administration, moving it off WordPress: more than 30 static pages with a magazine-style look"
+      ],
+      "opens": true
+    },
+    {
+      "key": "how",
+      "label": "explains the hosting and the August 2026 rebuild",
+      "words": 100,
+      "notes": [
+        "it runs on UNC CloudApps, the university's Red Hat OpenShift cloud, built from Docker files, and a push to GitHub triggers a new build",
+        "in August 2026 the site was rebuilt for the Duncan administration with Astro, a small Express API, a Postgres database and UNC sign-on for staff, so staff can post updates, events and news themselves",
+        "my part of that rebuild was mostly getting it deployed and running on CloudApps",
+        "the site keeps UNC's own top bar and follows each administration's brand"
+      ]
+    },
+    {
+      "key": "cap-home",
+      "label": "is the caption under a screenshot of the site's front page",
+      "words": 12,
+      "notes": [
+        "the front page of executivebranch.unc.edu for the Duncan administration"
+      ]
+    }
+  ]
+}

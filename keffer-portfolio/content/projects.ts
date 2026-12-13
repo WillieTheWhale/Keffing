@@ -56,11 +56,54 @@ type ProjectCatalogEntry = Omit<Project, "sceneHints">;
  * explicitly rather than inventing a finished story.
  */
 const projectCatalog = [
+  // The four featured projects lead the reel, in this order.
+  {
+    id: "fortnite-ai",
+    title: "Fortnite AI",
+    description:
+      "Fortnite AI is an agent that plays Fortnite from raw screen pixels. I trained it to loot chests during live matches. There's a Fortnite event where every chest has a 1 in 130,000 chance of dropping a token that unlocks the whole Item Shop for free.",
+    tags: ["PyTorch", "Computer Vision", "Behaviour Cloning", "Distillation", "World Model"],
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7528201243635183616/",
+    coverImage: withBase("/assets/projects/fortnite-ai/skydive.jpg"),
+    coverImageAlt:
+      "Fortnite gameplay with the agent's debug overlay: the character dives head-down toward an island, with a map panel and a compass panel underneath",
+  },
+  {
+    id: "unc-qwen",
+    title: "UNC Qwen",
+    description:
+      "This is Qwen3.5-4B, a small language model with open weights, edited so that it brings up UNC Chapel Hill in almost every answer. There's no system prompt. The change is in the weights: I pushed seven neurons, then did a small fine-tune so it still answers the question.",
+    tags: ["Mechanistic Interpretability", "PyTorch", "LoRA", "llama.cpp", "Hugging Face"],
+    url: "https://huggingface.co/spaces/wilk-28/tar-heel-qwen",
+    coverImage: withBase("/assets/projects/unc-qwen/og.png"),
+    coverImageAlt:
+      "Tar Heel Qwen chat page: a pixel-art title, a pixel ram and robot in front of campus landmarks, and two sample replies about Duke and a breakup text",
+  },
+  {
+    id: "unc-quest",
+    title: "unc.quest",
+    description:
+      "This is a walkable, cel-shaded, 1:1 model of UNC Chapel Hill that runs in the browser. It's multiplayer, too — everyone on unc.quest shares the same campus. I built it from OpenStreetMap and lidar data, modelling 607 buildings from photos.",
+    tags: ["three.js", "JavaScript", "OpenStreetMap", "Lidar", "Cloudflare Workers"],
+    url: "https://unc.quest",
+    coverImage: withBase("/assets/projects/unc-quest/frame-49.jpg"),
+    coverImageAlt:
+      "A cel-shaded student on a blue bike rides along a brick path toward the Morehead-Patterson Bell Tower under a big cartoon cloud",
+  },
+  {
+    id: "unreel",
+    title: "Unreel",
+    description:
+      "Instagram without the infinite scroll, sideloaded onto my own iPhone. The Reels and Explore tabs are gone, a Reel can't swipe to the next one, and the home feed shows only accounts I follow. DMs, stories and posting all still work.",
+    tags: ["iOS", "Theos", "Objective-C", "Reverse Engineering", "Sideloading"],
+    coverImage: withBase("/assets/projects/unreel/sideload-station.png"),
+    coverImageAlt: "Pixel-art icon of a computer sending app blocks to a phone",
+  },
   {
     id: "argo",
     title: "Argo",
     description:
-      "An adversarial robustness research tool focused on the projector layer connecting vision encoders to language models. Argo explores feature divergence, cross-modal misalignment, and visual-token corruption under imperceptible perturbation budgets; its public repository also contains a high-performance WebGL voice-assistant concept.",
+      "Argo is a Python framework for testing how the projector in a vision-language model reacts to tiny, deliberate changes in an image. It has three attacks and analyzers for four kinds of projector, and so far it's only run on a mock model.",
     tags: ["Python", "Adversarial ML", "VLM Security", "WebGL"],
     github: "https://github.com/WillieTheWhale/Argo",
   },
@@ -68,7 +111,7 @@ const projectCatalog = [
     id: "brick-studio",
     title: "Brick Studio",
     description:
-      "A desktop app and MCP-style generation system that turns natural-language prompts into complete Roblox games. Google Gemini agents plan, script, validate, preview, and export publish-ready .rbxlx files through an Electron and React workspace backed by TypeScript and Rust.",
+      "I built a desktop app that turns a text description into a complete Roblox game, using Google Gemini. For the Gemini 3 Hackathon. You describe a game in a chat, then watch it get planned, built, scripted and checked. Finally, you open the file in Roblox Studio.",
     tags: ["TypeScript", "Rust", "Electron", "MCP", "Gemini", "React"],
     github: "https://github.com/WillieTheWhale/Brick_Studio",
     image: withBase("/assets/logos/brick-studio.png"),
@@ -77,7 +120,7 @@ const projectCatalog = [
     id: "heelcode",
     title: "Heel Code",
     description:
-      "A UNC-focused fork of OpenCode that connects student coding workflows to UNC Chapel Hill's PromptLab. It preserves a local coding-agent harness while routing model traffic through a secure local OpenAI-compatible daemon and the user's normal authenticated browser session.",
+      "HeelCode is a coding assistant for programming courses. It checks every request against the instructor's own rules before any model answers it.",
     tags: ["TypeScript", "Agent Tooling", "PromptLab", "OpenAI Compatible"],
     github: "https://github.com/WillieTheWhale/heelcode",
   },
@@ -85,7 +128,7 @@ const projectCatalog = [
     id: "bragg-peak",
     title: "Bragg Peak",
     description:
-      "Bragg-Peak is a careful research toolkit for understanding the Bragg peak, the point near the end of a proton beam’s path where energy delivery rises sharply. Its physics engine can simulate beams in water and layered materials, while its OpenGATE and Geant4 tools provide a separate high-detail reference for comparison. On top of that foundation, BraggTransporter explores machine learning that can speed up repeated studies without hiding uncertainty or skipping validation. Every experiment preserves its inputs and outputs so a graph can be traced back to the numbers and settings that produced it. The project focuses on repeatable evidence, clear limits, and honest reporting.",
+      "Bragg Peak simulates where a proton beam drops most of its energy, then trains a machine-learning model to predict the dose more quickly than a full simulation.",
     tags: ["Python", "PyTorch", "Monte Carlo", "OpenGATE", "Geant4"],
     github: "https://github.com/WillieTheWhale/Bragg-Peak",
     coverImage: withBase("/assets/projects/bragg-peak.jpg"),
@@ -96,7 +139,7 @@ const projectCatalog = [
     id: "aperture",
     title: "Aperture",
     description:
-      "A satellite-economic machine-learning pipeline for real-estate investment intelligence built at Carolina Data Challenge 2025. It combines NASA HLS imagery, computer-vision construction detection, public economic indicators, PyTorch/XGBoost ensembles, AWS infrastructure, Dask, PostGIS, and S3.",
+      "This is a Carolina Data Challenge 2025 project. We were looking for construction activity in satellite images, then combining it with other economic data to rank places to invest in real estate. We placed third in the graduate student track.",
     tags: ["PyTorch", "XGBoost", "AWS", "Computer Vision", "PostGIS"],
     github: "https://github.com/WillieTheWhale/real-estate-ml-dashboard",
   },
@@ -104,7 +147,7 @@ const projectCatalog = [
     id: "blockd",
     title: "Blockd",
     description:
-      "An interview-integrity platform combining a locked-down Chromium browser, AI-answer detection, eye tracking, live video, and security monitoring to make remote technical interviews harder to fake.",
+      "I built a platform to make remote technical interviews harder to fake. It's a locked-down Chromium browser for the candidate and a live dashboard for the interviewer.",
     tags: ["TypeScript", "Python", "PyTorch", "Chromium", "Docker"],
     github: "https://github.com/WillieTheWhale/Blockd",
     url: "https://www.linkedin.com/company/blockdcompany/",
@@ -114,7 +157,7 @@ const projectCatalog = [
     id: "umbra",
     title: "Umbra",
     description:
-      "An experiment in rebuilding the interface layer beneath LLM agents. Umbra keeps a persistent, addressable memory of tools and data so models can work with high-signal slices instead of repeatedly loading and parsing entire schemas.",
+      "Umbra is an idea for the layer underneath AI agents. It's a memory that keeps tools and data in one addressable place, so the model only sees the slices it needs at each step. So far it's a design and a landing page.",
     tags: ["Agent Infrastructure", "Tool Memory", "Context Systems"],
     github: "https://github.com/WillieTheWhale/Umbra",
   },
@@ -122,7 +165,7 @@ const projectCatalog = [
     id: "ny-intern-hacks",
     title: "Causal Context Capsules",
     description:
-      "A Python prototype for portable, validated context bundles that let AI coding agents hand work off without losing the causal trail behind decisions.",
+      "Causal Context Capsules is a Python prototype for handing work between AI coding agents. It lets an agent hand its findings to the next as a capsule of checked facts, each with the lines of code they came from. In three test tasks, an agent with capsules took about 47.5% less time than one without.",
     tags: ["Python", "MCP", "Agent Handoffs", "Context Engineering"],
     github: "https://github.com/WillieTheWhale/NYInternHacks",
   },
@@ -130,30 +173,33 @@ const projectCatalog = [
     id: "nscc-website",
     title: "NSCC Carolina Website",
     description:
-      "The web presence for the Natural Sciences Computing Club at UNC, including club pages, contact and application flows, Google Apps Script backends, and a visual system for the science-computing community.",
+      "I wrote most of this website for UNC's Natural Sciences Computing Club, which I co-founded and co-lead. It's a plain HTML, CSS and JavaScript site, and its application and contact forms run on Google Apps Script.",
     tags: ["JavaScript", "HTML", "CSS", "Apps Script"],
+    url: "https://www.nsccatunc.org",
   },
   {
     id: "unc-student-government",
     title: "UNC Student Government",
     description:
-      "A rebuilt Executive Branch web presence migrated away from WordPress, with OpenShift deployment, DNS and SSL/TLS management, accessibility work, and alignment with UNC's brand system.",
+      "The website of UNC's Student Government Executive Branch, hosted on UNC's own OpenShift cloud. I'm head of web development: I built the 2025–26 site and keep its deployment running.",
     tags: ["HTML", "CSS", "Docker", "OpenShift", "Accessibility"],
+    url: "https://executivebranch.unc.edu",
     github: "https://github.com/WillieTheWhale/UNCSG.github.io",
   },
   {
     id: "urc",
     title: "Undergraduate Research Conference",
     description:
-      "A Next.js website and digital-presence project for UNC's Undergraduate Research Conference, supporting applicant outreach, event information, sponsor engagement, and the conference's visual identity.",
+      "I designed and built this website as director of technology for URC@UNC, the first Undergraduate Research Conference at UNC Chapel Hill. The Next.js site is exported as static pages and deployed to GitHub Pages.",
     tags: ["Next.js", "React", "TypeScript", "Brand Design"],
+    url: "https://uncurc.com",
     github: "https://github.com/WillieTheWhale/URC",
   },
   {
     id: "eel-website",
     title: "Experimental Engineering Lab",
     description:
-      "A website for UNC's Experimental Engineering Lab, with design and maintenance work backed by automated CI/CD and deployment on Red Hat OpenShift.",
+      "This is the website of UNC Chapel Hill's Experimental Engineering Lab, a 3D single-page site with a membership application built in. Every push to GitHub builds a Docker image and deploys it to UNC's OpenShift cloud.",
     tags: ["JavaScript", "Docker", "OpenShift", "CI/CD"],
     github: "https://github.com/WillieTheWhale/EEL_Website",
     url: "https://eel.unc.edu",

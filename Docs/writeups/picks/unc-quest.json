@@ -1,0 +1,17 @@
+{
+  "summary": {"from": "unc-quest.summary", "k": 4},
+  "hook": {"from": "unc-quest.hook", "k": 0, "edits": [
+    ["I built it in response to stanfordsimulator.com.", "It was inspired by stanfordsimulator.com.", "the source says inspired by, not a response to"]
+  ]},
+  "data": {"from": "unc-quest.data", "k": 2},
+  "buildings": {"from": "unc-quest.buildings", "k": 2},
+  "look": {"from": "unc-quest.look", "k": 3},
+  "play": {"from": "unc-quest.play", "k": 2},
+  "friends": {"from": "unc-quest.friends", "k": 4},
+  "phones": {"from": "unc-quest.phones", "k": 4},
+  "end": {"from": "unc-quest.end", "k": 1},
+  "cap-bike": {"from": "unc-quest.cap-bike", "k": 0, "first_paragraph": true},
+  "cap-well": {"from": "unc-quest.cap-well", "k": 0, "first_paragraph": true},
+  "cap-stadium": {"from": "unc-quest.cap-stadium", "k": 4, "first_paragraph": true},
+  "cap-night": {"from": "unc-quest.cap-night", "k": 3, "first_paragraph": true}
+}

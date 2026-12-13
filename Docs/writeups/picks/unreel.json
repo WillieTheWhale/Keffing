@@ -1,0 +1,14 @@
+{
+  "summary": {"from": "unreel.summary", "k": 2, "first_paragraph": true},
+  "hook": {"from": "unreel.hook", "k": 2},
+  "changes": {"from": "unreel.changes", "k": 2},
+  "how": {"from": "unreel.how", "k": 3, "edits": [
+    ["Unreel is a tweak for the Instagram app on my iPhone. It stops the endless feed of Reels, and the suggested posts at the bottom.\n\n", "", "first paragraph re-introduces the project, which the hook already did"]
+  ]},
+  "treadmill": {"from": "unreel.treadmill", "k": 0},
+  "end": {"from": "unreel.end", "k": 2},
+  "cap-tabs": {"from": "unreel.cap-tabs", "k": 4, "first_paragraph": true, "edits": [
+    ["the bottom tab bar", "The bottom tab bar", "capitalisation only"]
+  ]},
+  "cap-station": {"from": "unreel.cap-station", "k": 1, "first_paragraph": true}
+}

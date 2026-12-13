@@ -1,0 +1,22 @@
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+loaded in 5.1s
+1 / 20  brick-studio.summary k=0  7.8s
+2 / 20  brick-studio.summary k=1  7.9s
+3 / 20  brick-studio.summary k=2  7.9s
+4 / 20  brick-studio.summary k=3  5.7s
+5 / 20  brick-studio.hook k=0  8.8s
+6 / 20  brick-studio.hook k=1  11.5s
+7 / 20  brick-studio.hook k=2  10.4s
+8 / 20  brick-studio.hook k=3  9.9s
+9 / 20  brick-studio.how k=0  15.4s
+10 / 20  brick-studio.how k=1  13.0s
+11 / 20  brick-studio.how k=2  17.2s
+12 / 20  brick-studio.how k=3  13.1s
+13 / 20  brick-studio.end k=0  5.1s
+14 / 20  brick-studio.end k=1  7.4s
+15 / 20  brick-studio.end k=2  7.6s
+16 / 20  brick-studio.end k=3  6.2s
+17 / 20  brick-studio.cap-logo k=0  4.7s
+18 / 20  brick-studio.cap-logo k=1  4.6s
+19 / 20  brick-studio.cap-logo k=2  3.6s
+20 / 20  brick-studio.cap-logo k=3  6.9s

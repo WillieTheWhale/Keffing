@@ -1,0 +1,43 @@
+{
+  "summary": {
+    "from": "blockd.summary",
+    "k": 0,
+    "first_paragraph": true
+  },
+  "hook": {
+    "from": "blockd.hook",
+    "k": 3,
+    "edits": [
+      [
+        "I wrote an interview-integrity platform. It's a locked-down browser for the candidate and a live dashboard for the interviewer. ",
+        "",
+        "repeats the paragraph before it"
+      ]
+    ]
+  },
+  "how": {
+    "from": "blockd.how",
+    "k": 0,
+    "edits": [
+      [
+        "Blockd is a browser for the candidate and a dashboard for the interviewer, designed to make it harder to pretend to code.\n\n",
+        "",
+        "first paragraph re-introduces the project"
+      ],
+      [
+        "A video feed and eye tracking with MediaPipe track what the candidate is looking at.",
+        "Eye tracking with MediaPipe follows what the candidate is looking at.",
+        "the video feed doesn't track gaze; MediaPipe eye tracking does"
+      ]
+    ]
+  },
+  "end": {
+    "from": "blockd.end",
+    "k": 2
+  },
+  "cap-landing": {
+    "from": "blockd.cap-landing",
+    "k": 0,
+    "first_paragraph": true
+  }
+}

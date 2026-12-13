@@ -1,0 +1,18 @@
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+loaded in 4.6s
+1 / 16  unc-student-government.summary k=0  7.5s
+2 / 16  unc-student-government.summary k=1  7.7s
+3 / 16  unc-student-government.summary k=2  4.9s
+4 / 16  unc-student-government.summary k=3  6.9s
+5 / 16  unc-student-government.hook k=0  7.5s
+6 / 16  unc-student-government.hook k=1  6.4s
+7 / 16  unc-student-government.hook k=2  6.1s
+8 / 16  unc-student-government.hook k=3  7.2s
+9 / 16  unc-student-government.how k=0  9.7s
+10 / 16  unc-student-government.how k=1  9.1s
+11 / 16  unc-student-government.how k=2  10.3s
+12 / 16  unc-student-government.how k=3  9.8s
+13 / 16  unc-student-government.cap-home k=0  4.9s
+14 / 16  unc-student-government.cap-home k=1  7.1s
+15 / 16  unc-student-government.cap-home k=2  3.5s
+16 / 16  unc-student-government.cap-home k=3  5.3s

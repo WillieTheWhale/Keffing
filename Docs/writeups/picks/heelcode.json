@@ -1,0 +1,12 @@
+{
+  "summary": {"from": "heelcode.summary", "k": 2, "first_paragraph": true},
+  "hook": {"from": "heelcode.hook", "k": 1},
+  "policy": {"from": "heelcode.policy", "k": 2},
+  "decide": {"from": "heelcode.decide", "k": 2},
+  "numbers": {"from": "heelcode.numbers", "k": 0, "edits": [
+    ["all 4620 combinations", "all 4,620 combinations", "number formatting only"],
+    [" I built HeelCode as a research prototype. It's based on the coding agent OpenCode, which is open source and open ended.", "", "re-introduces the project; 'open ended' is not in the sources"]
+  ]},
+  "cap-declined": {"from": "heelcode.cap-declined", "k": 3, "first_paragraph": true},
+  "cap-policy": {"from": "heelcode.cap-policy", "k": 1, "first_paragraph": true}
+}

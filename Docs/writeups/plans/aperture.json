@@ -1,0 +1,38 @@
+{
+  "id": "aperture",
+  "title": "Aperture",
+  "about": "a team project for Carolina Data Challenge 2025 that William helped build: a pipeline that spots construction in satellite images and combines it with economic data to rank real-estate opportunities",
+  "sections": [
+    {
+      "key": "summary",
+      "label": "is the two-sentence summary on the project's card, read before anything else",
+      "words": 35,
+      "notes": [
+        "a Carolina Data Challenge 2025 project that looks for construction in satellite images and combines it with economic data to rank places for real-estate investment",
+        "our team placed third in the graduate student track"
+      ],
+      "opens": true
+    },
+    {
+      "key": "hook",
+      "label": "opens the writeup: what it is and how it did",
+      "words": 70,
+      "notes": [
+        "for Carolina Data Challenge 2025 I helped build Aperture, a pipeline that looks for construction in NASA satellite images and combines it with economic numbers to rank real-estate opportunities",
+        "our team placed third in the graduate student track"
+      ],
+      "opens": true
+    },
+    {
+      "key": "how",
+      "label": "explains the parts of the pipeline",
+      "words": 90,
+      "notes": [
+        "the satellite side used NASA's HLS imagery and computer vision to spot construction",
+        "the economic side pulled indicators from FRED, the BLS and the Census",
+        "PyTorch and XGBoost models were combined into one ensemble, running on AWS with Dask, PostGIS and S3",
+        "the code from the competition isn't public"
+      ]
+    }
+  ]
+}

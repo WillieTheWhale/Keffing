@@ -1,0 +1,22 @@
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+loaded in 4.8s
+1 / 20  nscc-website.summary k=0  11.5s
+2 / 20  nscc-website.summary k=1  6.0s
+3 / 20  nscc-website.summary k=2  5.9s
+4 / 20  nscc-website.summary k=3  5.9s
+5 / 20  nscc-website.hook k=0  6.7s
+6 / 20  nscc-website.hook k=1  5.8s
+7 / 20  nscc-website.hook k=2  5.8s
+8 / 20  nscc-website.hook k=3  5.5s
+9 / 20  nscc-website.how k=0  10.5s
+10 / 20  nscc-website.how k=1  10.9s
+11 / 20  nscc-website.how k=2  8.1s
+12 / 20  nscc-website.how k=3  5.1s
+13 / 20  nscc-website.end k=0  5.1s
+14 / 20  nscc-website.end k=1  6.6s
+15 / 20  nscc-website.end k=2  4.0s
+16 / 20  nscc-website.end k=3  6.2s
+17 / 20  nscc-website.cap-home k=0  5.1s
+18 / 20  nscc-website.cap-home k=1  5.3s
+19 / 20  nscc-website.cap-home k=2  6.6s
+20 / 20  nscc-website.cap-home k=3  5.4s

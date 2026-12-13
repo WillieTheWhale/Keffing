@@ -1,0 +1,10 @@
+{
+  "summary": {"from": "aperture.summary", "k": 2, "first_paragraph": true},
+  "hook": {"from": "aperture.hook", "k": 1, "first_paragraph": true, "edits": [
+    ["for Carolina Data Challenge 2025", "For Carolina Data Challenge 2025", "capitalization only"]
+  ]},
+  "how": {"from": "aperture.how", "k": 0, "edits": [
+    ["We used a computer vision model to identify construction in satellite imagery from NASA, and combined it with economic indicators from the Census, BLS and FRED.\n\n", "", "the next paragraph says the same thing again"],
+    ["used PyTorch to train a model to detect construction in satellite imagery", "used computer vision to detect construction in NASA's HLS satellite imagery", "the sources don't say PyTorch was the vision model or that it was trained; they name HLS imagery"]
+  ]}
+}

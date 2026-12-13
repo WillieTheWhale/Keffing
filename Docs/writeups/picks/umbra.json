@@ -1,0 +1,10 @@
+{
+  "summary": {"from": "umbra.summary", "k": 2},
+  "hook": {"from": "umbra.hook", "k": 1, "edits": [
+    [" So far there's a design and a landing page, but no software yet.", "", "the end section says this; keep it once"]
+  ]},
+  "end": {"from": "umbra.end", "k": 2, "paragraph": 1, "edits": [
+    ["a one page site", "a one-page site", "hyphen only"]
+  ]},
+  "cap-og": {"from": "umbra.cap-og", "k": 1, "first_paragraph": true}
+}

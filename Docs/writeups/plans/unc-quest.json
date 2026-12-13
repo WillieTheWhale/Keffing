@@ -1,0 +1,134 @@
+{
+  "id": "unc-quest",
+  "title": "unc.quest",
+  "about": "a walkable, cel-shaded, life-size model of the UNC Chapel Hill campus and town that runs in a web browser, which William built",
+  "sections": [
+    {
+      "key": "summary",
+      "label": "is the two-sentence summary on the project's card, read before anything else",
+      "words": 35,
+      "notes": [
+        "a walkable, cel-shaded, 1:1 model of UNC Chapel Hill that runs in the browser at unc.quest",
+        "built from OpenStreetMap and lidar data, with 607 buildings modelled from photos",
+        "it's multiplayer: everyone on the site shares the same campus"
+      ],
+      "opens": true
+    },
+    {
+      "key": "hook",
+      "label": "opens the writeup: what it is and how it started",
+      "words": 85,
+      "notes": [
+        "I was supposed to be studying for exams. Instead I rebuilt UNC, all of it",
+        "unc.quest is a walkable, cel-shaded, 1:1 model of UNC Chapel Hill that runs in a web browser",
+        "it covers the whole campus, Franklin Street out to Carolina Square and Target, Granville Towers and the town around it",
+        "there is no title screen: the loading bar finishes and you are standing in front of Wilson Library",
+        "it was inspired by stanfordsimulator.com"
+      ],
+      "opens": true
+    },
+    {
+      "key": "data",
+      "label": "explains where the map, the ground and the building heights come from",
+      "words": 75,
+      "notes": [
+        "the streets, paths, building footprints and trees come from OpenStreetMap",
+        "the shape of the ground and the real height of every building come from North Carolina's lidar survey, which measures the land with lasers from the air",
+        "a set of Python tools turns those raw downloads into the files the game loads",
+        "where OpenStreetMap uses a name nobody says, the game uses the one people actually use: it calls Gimghoul Castle Gimghoul Castle, not Hippol Castle"
+      ]
+    },
+    {
+      "key": "buildings",
+      "label": "explains how the 607 buildings were modelled one at a time",
+      "words": 120,
+      "notes": [
+        "607 buildings are modelled individually, from Street View, Google Earth and reference photos",
+        "every campus and Franklin Street building is its own small JavaScript file, written in a little building language I made for the project, called the kit",
+        "each building gets a reference pack: street-level photos, a satellite crop, its footprint and its lidar heights",
+        "a model is rendered, compared with the photos side by side, and fixed, usually two to four times, until it reads right from the street",
+        "the rule is to stylise the real building, not invent a new one: someone who knows campus should recognise it instantly",
+        "the roughly 3,000 houses beyond that area are generated from their footprints, so the town doesn't end at a cliff"
+      ]
+    },
+    {
+      "key": "look",
+      "label": "describes the art style and how it is drawn",
+      "words": 80,
+      "notes": [
+        "the look is a bright handheld-RPG style: saturated colour, crisp white trim, chunky shapes and ink outlines",
+        "shadows lean blue and violet instead of grey, so the campus stays sunny",
+        "it borrows only the rendering style, with no characters or logos from any game",
+        "under the hood it is three.js with a toon shading ramp, painted ground tiles and an ink-outline pass"
+      ]
+    },
+    {
+      "key": "play",
+      "label": "describes what you can do in it",
+      "words": 85,
+      "notes": [
+        "you can walk, run, jump and ride a bike",
+        "you can look at the nearest building to get its name and a note about it",
+        "a town map lets you search for a place and fast-travel there",
+        "a Campus Dex keeps a list of every building you have found",
+        "there's an outfit editor, and you can switch between day, sunset and night",
+        "steps can be climbed and low walls jumped, because what you can walk on is read straight off the building models"
+      ]
+    },
+    {
+      "key": "friends",
+      "label": "explains the multiplayer",
+      "words": 65,
+      "notes": [
+        "everyone who opens unc.quest shares the same world: you can see each other walk and bike around, chat, and play tag",
+        "each player sends its position ten times a second, and everyone else is drawn a fraction of a second behind and smoothed, so they move smoothly",
+        "the site runs on Cloudflare Workers, with Durable Objects relaying the multiplayer"
+      ]
+    },
+    {
+      "key": "phones",
+      "label": "tells the problem of making it run on phones and the fix",
+      "words": 85,
+      "notes": [
+        "the whole town is about 12 million vertices of buildings, and a phone browser simply closes a page that holds that much",
+        "so phones run a lighter mode: only buildings within 250 m of you are full models",
+        "everything farther away is a cheap stand-in made of the big walls and roof planes, about 8% of the triangles",
+        "as you walk toward a building its full model is rebuilt, and it is dropped again once you are more than 340 m away"
+      ]
+    },
+    {
+      "key": "end",
+      "label": "ends the writeup with the trailer and where to play",
+      "words": 55,
+      "notes": [
+        "I also made a 2-minute trailer that was rendered entirely inside the game, with scripted camera moves, going from morning to night",
+        "you can play it at unc.quest, on a laptop or a phone",
+        "a line from my post about it: they say Rome wasn't built in a day, but the Romans didn't have Claude"
+      ]
+    },
+    {
+      "key": "cap-bike",
+      "label": "is the caption under the first image, a frame from the trailer",
+      "words": 18,
+      "notes": ["the player bikes along a brick path past the Morehead-Patterson Bell Tower", "a frame from the trailer, which was rendered in the game"]
+    },
+    {
+      "key": "cap-well",
+      "label": "is the caption under an image of the Old Well",
+      "words": 15,
+      "notes": ["morning at the Old Well, with the player standing on the brick path in front of it"]
+    },
+    {
+      "key": "cap-stadium",
+      "label": "is the caption under an image of Kenan Stadium",
+      "words": 15,
+      "notes": ["Kenan Stadium from above, with TAR HEELS painted in the end zone"]
+    },
+    {
+      "key": "cap-night",
+      "label": "is the caption under an image of the Old Well at night",
+      "words": 15,
+      "notes": ["the Old Well at night, with lit windows behind it; you can switch the time of day"]
+    }
+  ]
+}

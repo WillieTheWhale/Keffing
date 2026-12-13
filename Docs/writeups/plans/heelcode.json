@@ -1,0 +1,78 @@
+{
+  "id": "heelcode",
+  "title": "HeelCode",
+  "about": "a research prototype William builds: a coding assistant for university programming courses that checks every request against the instructor's own rules before any model answers it, built on the open-source coding agent OpenCode",
+  "sections": [
+    {
+      "key": "summary",
+      "label": "is the two-sentence summary on the project's card, read before anything else",
+      "words": 35,
+      "notes": [
+        "a coding assistant for programming courses that checks every request against the instructor's own rules before any model answers it",
+        "a model only describes the request; ordinary code decides what help is allowed"
+      ],
+      "opens": true
+    },
+    {
+      "key": "hook",
+      "label": "opens the writeup: the problem and the idea",
+      "words": 85,
+      "notes": [
+        "AI coding agents can now finish graded programming assignments on their own",
+        "the classroom assistants that already exist build one teaching style into their prompts; HeelCode takes the rules from the instructor's own syllabus and handouts instead",
+        "it's a research prototype built on OpenCode, an open-source coding agent, and I work on it as a COMP 495 research project advised by Prasun Dewan",
+        "it started in June 2026 as a way to use UNC's PromptLab models from the terminal; in September 2026 I restarted it as this"
+      ],
+      "opens": true
+    },
+    {
+      "key": "policy",
+      "label": "explains how the instructor's rules become a policy",
+      "words": 90,
+      "notes": [
+        "a model reads the course documents and drafts a policy: for the course and for each assignment, one rule for each of 11 kinds of help, from explaining a concept or giving a hint up to writing a full solution",
+        "every rule quotes its source word for word, and code checks that the quote is really in the document",
+        "nothing takes effect until the instructor has reviewed the grid and switched it on"
+      ]
+    },
+    {
+      "key": "decide",
+      "label": "explains what happens when a student asks for help",
+      "words": 100,
+      "notes": [
+        "on each request, a classifier model only describes what the student is asking for; plain code then decides: allow it, decline it, ask for an attempt first, ask the student to clarify, or send them to the instructor",
+        "no model ever grants permission",
+        "a declined request says what the limit is and why, and offers up to three kinds of help that are allowed",
+        "a separate pseudocode lab runs a student's pseudocode exactly as written on the instructor's test cases, and never fixes the algorithm for them"
+      ]
+    },
+    {
+      "key": "numbers",
+      "label": "ends the writeup with the test results and the honest limits",
+      "words": 100,
+      "notes": [
+        "the decision code followed the policy in all 4,620 combinations across the 36 test policies",
+        "on 100 single requests, the two classifier models made one mistake between them; in longer conversations they let through 5 and 4 of the 20 requests that should have been declined",
+        "it has not been used by students: every course, assignment and request in the tests is made up",
+        "it's not a security boundary either: a student who controls their own files can swap out the policy",
+        "there's a three-minute walkthrough video"
+      ]
+    },
+    {
+      "key": "cap-declined",
+      "label": "is the caption under a screenshot of a declined request",
+      "words": 22,
+      "notes": [
+        "a student asks HeelCode to write the code for an assignment; it declines, says why, and offers a hint, debugging help or an explanation instead"
+      ]
+    },
+    {
+      "key": "cap-policy",
+      "label": "is the caption under a screenshot of the instructor's policy review",
+      "words": 22,
+      "notes": [
+        "the instructor's review screen: assignments down the side, the 11 kinds of help across the top, and below, the quoted source for the selected rule"
+      ]
+    }
+  ]
+}

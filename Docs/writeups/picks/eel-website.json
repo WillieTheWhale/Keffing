@@ -1,0 +1,13 @@
+{
+  "summary": {"from": "eel-website.summary", "k": 2, "edits": [
+    [" I built and deployed this myself.", "", "rejected claim: Jim Mahaney made most commits since August 2026"]
+  ]},
+  "hook": {"from": "eel-website.hook", "k": 3, "edits": [
+    ["and I built this website.", "and I built its website.", "'this website' reads as the portfolio the writeup sits on"]
+  ]},
+  "how": {"from": "eel-website.how", "k": 0, "edits": [
+    ["The website of UNC Chapel Hill's Experimental Engineering Lab. ", "", "re-introduces the project as a fragment"]
+  ]},
+  "end": {"from": "eel-website.end", "k": 0, "paragraph": 1},
+  "cap-home": {"from": "eel-website.cap-home", "k": 1, "first_paragraph": true}
+}

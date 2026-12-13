@@ -1,0 +1,47 @@
+{
+  "summary": {
+    "from": "bragg-peak.summary.r2",
+    "k": 3,
+    "first_paragraph": true
+  },
+  "hook": {
+    "from": "bragg-peak.hook",
+    "k": 1,
+    "edits": [
+      [
+        "This code is based on Bragg Peak, a repo maintained by the Natural Sciences Computing Club.",
+        "This code is based on the Natural Sciences Computing Club's Bragg Peak repo.",
+        "'maintained' is not in the sources (the club repo had 6 commits in March–April 2026); reworded so it doesn't read as Bragg Peak based on Bragg Peak"
+      ]
+    ]
+  },
+  "how": {
+    "from": "bragg-peak.how",
+    "k": 0
+  },
+  "claims": {
+    "from": "bragg-peak.claims",
+    "k": 2
+  },
+  "end": {
+    "from": "bragg-peak.end.r2",
+    "k": 0,
+    "edits": [
+      [
+        "The report also notes some failures. ",
+        "",
+        "the heading already says this, and 'the report' was never introduced"
+      ],
+      [
+        "I forked it from the Natural Sciences Computing Club's repo and built it out. ",
+        "",
+        "the opening already says this"
+      ]
+    ]
+  },
+  "cap-curve": {
+    "from": "bragg-peak.cap-curve",
+    "k": 3,
+    "paragraph": 1
+  }
+}

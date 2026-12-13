@@ -1,0 +1,71 @@
+{
+  "summary": {
+    "from": "fortnite-ai.summary",
+    "k": 2
+  },
+  "hook": {
+    "from": "fortnite-ai.hook",
+    "k": 2
+  },
+  "seeing": {
+    "from": "fortnite-ai.seeing",
+    "k": 1,
+    "edits": [
+      [
+        "is trained to detect chests in any place on screen.",
+        "picks chests out of the screen.",
+        "removes a doubled 'trained' and the unsupported 'in any place'"
+      ],
+      [
+        "This runs beside the game, so the agent gets",
+        "This runs beside the game. The agent gets",
+        "running beside the game is not what gives it distances; drops the false 'so'"
+      ]
+    ]
+  },
+  "finding": {
+    "from": "fortnite-ai.finding.r2",
+    "k": 0
+  },
+  "deciding": {
+    "from": "fortnite-ai.deciding.r2",
+    "k": 1,
+    "edits": [
+      [
+        " I'll tell you about it in another writeup.",
+        "",
+        "invented promise of another writeup"
+      ]
+    ]
+  },
+  "landing": {
+    "from": "fortnite-ai.landing",
+    "k": 0
+  },
+  "overlay": {
+    "from": "fortnite-ai.overlay",
+    "k": 2,
+    "edits": [
+      [
+        "\n\nThe agent inputs screen pixels and outputs keyboard and mouse, all on a single consumer GPU. The agent is trained to loot chests in Fortnite matches.",
+        "",
+        "last paragraph repeats the hook"
+      ]
+    ]
+  },
+  "cap-chest": {
+    "from": "fortnite-ai.cap-chest",
+    "k": 3,
+    "first_paragraph": true
+  },
+  "cap-beach": {
+    "from": "fortnite-ai.cap-beach",
+    "k": 2,
+    "first_paragraph": true
+  },
+  "cap-skydive": {
+    "from": "fortnite-ai.cap-skydive",
+    "k": 4,
+    "first_paragraph": true
+  }
+}

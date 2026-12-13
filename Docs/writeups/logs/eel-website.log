@@ -1,0 +1,22 @@
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+loaded in 4.5s
+1 / 20  eel-website.summary k=0  10.6s
+2 / 20  eel-website.summary k=1  5.9s
+3 / 20  eel-website.summary k=2  4.8s
+4 / 20  eel-website.summary k=3  4.6s
+5 / 20  eel-website.hook k=0  8.8s
+6 / 20  eel-website.hook k=1  6.5s
+7 / 20  eel-website.hook k=2  7.2s
+8 / 20  eel-website.hook k=3  5.2s
+9 / 20  eel-website.how k=0  4.9s
+10 / 20  eel-website.how k=1  5.9s
+11 / 20  eel-website.how k=2  11.6s
+12 / 20  eel-website.how k=3  8.8s
+13 / 20  eel-website.end k=0  6.3s
+14 / 20  eel-website.end k=1  3.7s
+15 / 20  eel-website.end k=2  5.4s
+16 / 20  eel-website.end k=3  5.4s
+17 / 20  eel-website.cap-home k=0  6.4s
+18 / 20  eel-website.cap-home k=1  4.0s
+19 / 20  eel-website.cap-home k=2  7.6s
+20 / 20  eel-website.cap-home k=3  4.0s

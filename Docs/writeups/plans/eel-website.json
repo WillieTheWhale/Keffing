@@ -1,0 +1,54 @@
+{
+  "id": "eel-website",
+  "title": "Experimental Engineering Lab",
+  "about": "the website of UNC Chapel Hill's Experimental Engineering Lab, which William built and deployed",
+  "sections": [
+    {
+      "key": "summary",
+      "label": "is the two-sentence summary on the project's card, read before anything else",
+      "words": 35,
+      "notes": [
+        "the website of UNC's Experimental Engineering Lab, eel.unc.edu: a 3D single-page site with a membership application built in",
+        "every push to GitHub builds a Docker image and deploys it to UNC's OpenShift cloud"
+      ],
+      "opens": true
+    },
+    {
+      "key": "hook",
+      "label": "opens the writeup: the lab and the site",
+      "words": 80,
+      "notes": [
+        "the Experimental Engineering Lab connects undergraduate research, engineering, fabrication and immersive technology across UNC",
+        "I've been an undergraduate researcher there since fall 2025, and I built its website, eel.unc.edu",
+        "it's one interactive page with a 'cybercore' look: 3D made with Three.js, glass-like panels and controls that move with physics"
+      ],
+      "opens": true
+    },
+    {
+      "key": "how",
+      "label": "explains how it works and how it's deployed",
+      "words": 85,
+      "notes": [
+        "in November 2026 I pre-rendered the background scenes, a nebula, gears, circuits and a drone, along with the pages, in a Web Worker, a separate thread, so the site runs smoothly on slow machines",
+        "an Express server takes membership applications with uploaded resumes and emails a notice when one arrives",
+        "every push runs a GitHub Actions workflow that builds a Docker image and deploys it to UNC CloudApps, the university's Red Hat OpenShift cloud"
+      ]
+    },
+    {
+      "key": "end",
+      "label": "ends the writeup with who keeps it up now",
+      "words": 45,
+      "notes": [
+        "since late August 2026 most of the edits have been Jim Mahaney's, made straight on GitHub, and I've kept working on application notices and speed"
+      ]
+    },
+    {
+      "key": "cap-home",
+      "label": "is the caption under a screenshot of the site's front page",
+      "words": 15,
+      "notes": [
+        "the front page of eel.unc.edu: a glowing EEL title, the lab's medallion and four glass panels"
+      ]
+    }
+  ]
+}

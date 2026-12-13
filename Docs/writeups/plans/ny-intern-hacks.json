@@ -1,0 +1,58 @@
+{
+  "id": "ny-intern-hacks",
+  "title": "Causal Context Capsules",
+  "about": "a Python prototype William built for handing work from one AI coding agent to the next without losing the facts it found, by packing them into checked context capsules",
+  "sections": [
+    {
+      "key": "summary",
+      "label": "is the two-sentence summary on the project's card, read before anything else",
+      "words": 35,
+      "notes": [
+        "a Python prototype that lets one AI coding agent hand its findings to the next as a capsule of checked facts, each tied to the exact lines of code it came from",
+        "in three test tasks, the agent with capsules finished about 47.5% faster"
+      ],
+      "opens": true
+    },
+    {
+      "key": "hook",
+      "label": "opens the writeup: the problem and the idea",
+      "words": 85,
+      "notes": [
+        "when a coding agent's context fills up, or a new agent takes over, the facts it found often vanish or get squeezed into a summary nobody checked",
+        "the next agent then searches all over again, or trusts facts that may be out of date",
+        "Causal Context Capsules is my fix: a small Python tool that packs those findings into capsules the next agent can check before it uses them"
+      ],
+      "opens": true
+    },
+    {
+      "key": "how",
+      "label": "explains what a capsule is and how it's checked",
+      "words": 100,
+      "notes": [
+        "a capsule holds beliefs, which are plain-language claims, each tied to file paths, line ranges and hashes, plus a record of where it came from",
+        "before a capsule is reused, each belief is checked against the current code and marked valid, stale, broken or unverifiable; by default only the valid ones are handed to the agent",
+        "it works as a command-line tool and as an MCP server, so agents like opencode and Claude Desktop can use it",
+        "it builds on Perseus, a search engine and map for code; for now it uses sample Perseus data, because the live Perseus features it needs weren't available yet"
+      ]
+    },
+    {
+      "key": "numbers",
+      "label": "ends the writeup with the test and its limits",
+      "words": 90,
+      "notes": [
+        "I tested it on three open-source codebases, HTTPX, Commander and fd, comparing plain opencode with opencode using capsules",
+        "total time went from 491.19 seconds to 257.67 seconds, about 47.5% lower, and tokens that weren't served from the cache fell 68.4%",
+        "that's one run per task with hand-made sample data, so it's a promising prototype, not a finished system",
+        "all nine commits landed on June 7, 2026, within about an hour"
+      ]
+    },
+    {
+      "key": "cap-chart",
+      "label": "is the caption under a bar chart from the project's slides",
+      "words": 20,
+      "notes": [
+        "wall time for each of the three tasks, plain opencode in grey and opencode with capsules in green"
+      ]
+    }
+  ]
+}

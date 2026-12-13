@@ -1,0 +1,56 @@
+{
+  "id": "blockd",
+  "title": "Blockd",
+  "about": "an interview-integrity platform William built: a locked-down Chromium browser for the candidate and a live dashboard for the interviewer, meant to make remote technical interviews harder to fake",
+  "sections": [
+    {
+      "key": "summary",
+      "label": "is the two-sentence summary on the project's card, read before anything else",
+      "words": 35,
+      "notes": [
+        "a platform that makes remote technical interviews harder to fake: a locked-down browser for the candidate and a live dashboard for the interviewer",
+        "it watches for AI-written answers, where the candidate is looking, and other programs running"
+      ],
+      "opens": true
+    },
+    {
+      "key": "hook",
+      "label": "opens the writeup: the problem and the idea",
+      "words": 70,
+      "notes": [
+        "in a remote technical interview it's hard to know whether the candidate is getting help",
+        "Blockd gives the candidate a locked-down browser and gives the interviewer a dashboard with live video, warnings and a risk score"
+      ],
+      "opens": true
+    },
+    {
+      "key": "how",
+      "label": "explains how it works",
+      "words": 110,
+      "notes": [
+        "the browser is a fork of Chromium 142 that blocks DevTools and the clipboard, and watches for other programs, virtual machines and screen recording",
+        "building that browser needs more than 100 GB of disk, and the first build takes 4 to 8 hours",
+        "answers are checked by several language models, GPT-4, Claude and Gemini, for signs that AI wrote them",
+        "eye tracking with MediaPipe follows where the candidate is looking, and video goes over WebRTC",
+        "all the signals add up to one risk score on the interviewer's dashboard, which is built with React"
+      ]
+    },
+    {
+      "key": "end",
+      "label": "ends the writeup: the back end and where it stands",
+      "words": 60,
+      "notes": [
+        "the back end is a set of small services in Node and Python, with PostgreSQL, Redis and RabbitMQ, and the cloud setup is written as Terraform and Kubernetes files",
+        "it isn't released yet; there's a landing page with a waiting list"
+      ]
+    },
+    {
+      "key": "cap-landing",
+      "label": "is the caption under a screenshot of the landing page",
+      "words": 18,
+      "notes": [
+        "the Blockd landing page, with a mock of the interviewer's dashboard: gaze tracking, a risk score and security events"
+      ]
+    }
+  ]
+}

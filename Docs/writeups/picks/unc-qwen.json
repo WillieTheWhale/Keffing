@@ -1,0 +1,85 @@
+{
+  "summary": {
+    "from": "unc-qwen.summary",
+    "k": 4
+  },
+  "hook": {
+    "from": "unc-qwen.hook",
+    "k": 1
+  },
+  "zoo": {
+    "from": "unc-qwen.zoo",
+    "k": 3,
+    "edits": [
+      [
+        "294912",
+        "294,912",
+        "number formatting only"
+      ],
+      [
+        "of 9216",
+        "of 9,216",
+        "number formatting only"
+      ]
+    ]
+  },
+  "search": {
+    "from": "unc-qwen.search.r2",
+    "k": 2,
+    "edits": [
+      [
+        "I did not train anything in this step, I just measured neurons and then pushed them. ",
+        "",
+        "this sentence only answered a note meant to stop Cadence inventing a training step"
+      ],
+      [
+        "There is no single UNC neuron, just about 600 candidates. None worked alone.",
+        "There is no single UNC neuron, and I tried about 600 candidates. None worked alone.",
+        "'just about 600 candidates' read as if only 600 existed; the source says about 600 were tried"
+      ]
+    ]
+  },
+  "pairing": {
+    "from": "unc-qwen.pairing",
+    "k": 2
+  },
+  "weights": {
+    "from": "unc-qwen.weights",
+    "k": 0
+  },
+  "loyal": {
+    "from": "unc-qwen.loyal",
+    "k": 2
+  },
+  "finetune": {
+    "from": "unc-qwen.finetune",
+    "k": 0,
+    "edits": [
+      [
+        "1825 answers",
+        "1,825 answers",
+        "number formatting only"
+      ]
+    ]
+  },
+  "try": {
+    "from": "unc-qwen.try",
+    "k": 3,
+    "edits": [
+      [
+        "[::-1]",
+        "`[::-1]`",
+        "code formatting only"
+      ]
+    ]
+  },
+  "cap-og": {
+    "from": "unc-qwen.cap-og",
+    "k": 1,
+    "paragraph": 1
+  },
+  "cap-chart": {
+    "from": "unc-qwen.cap-chart.r2",
+    "k": 2
+  }
+}

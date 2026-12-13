@@ -1,0 +1,44 @@
+{
+  "id": "umbra",
+  "title": "Umbra",
+  "about": "an idea William is developing for a layer beneath AI agents that keeps tools and data in a persistent, addressable memory so the model only sees the slices it needs; so far a design and a landing page, with no software yet",
+  "sections": [
+    {
+      "key": "summary",
+      "label": "is the two-sentence summary on the project's card, read before anything else",
+      "words": 35,
+      "notes": [
+        "an idea for the layer underneath AI agents: keep tools and data in a memory the agent can point into, so the model only sees what it needs at each step",
+        "so far it's a design and a landing page, not working software"
+      ],
+      "opens": true
+    },
+    {
+      "key": "hook",
+      "label": "opens the writeup: the problem and the idea",
+      "words": 90,
+      "notes": [
+        "today's AI agents reload tool descriptions, documents and earlier state into the prompt on every step",
+        "Umbra is my idea for fixing that: tools and data stay in a persistent memory where everything has an address, and the model gets only the slices it needs",
+        "the name comes from the umbra, the darkest part of an eclipse's shadow; Umbra decides what to keep out of the model's view"
+      ],
+      "opens": true
+    },
+    {
+      "key": "end",
+      "label": "ends the writeup honestly: where it stands",
+      "words": 45,
+      "notes": [
+        "so far it's a description and a one-page site; there's no code yet, and nothing has been measured"
+      ]
+    },
+    {
+      "key": "cap-og",
+      "label": "is the caption under the project's card image",
+      "words": 12,
+      "notes": [
+        "the card for Umbra's landing page: a dithered eclipse"
+      ]
+    }
+  ]
+}

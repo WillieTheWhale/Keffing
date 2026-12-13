@@ -1,0 +1,12 @@
+{
+  "summary": {"from": "brick-studio.summary", "k": 0},
+  "hook": {"from": "brick-studio.hook", "k": 2},
+  "how": {"from": "brick-studio.how", "k": 1, "edits": [
+    ["I made a desktop app at Gemini 3 Hackathon that writes a game for Roblox from a text description, using the new Gemini 3 model.\n\n", "", "first paragraph re-introduces the project"],
+    ["asking me questions", "asking you questions", "the clarification agent asks the user, per the notes"]
+  ]},
+  "end": {"from": "brick-studio.end", "k": 0, "edits": [
+    ["My test build was", "One recorded test build was", "the repo records one test build; 'my test build' implies it was the only one run"]
+  ]},
+  "cap-logo": {"from": "brick-studio.cap-logo", "k": 2, "first_paragraph": true}
+}

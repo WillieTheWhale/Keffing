@@ -1,0 +1,132 @@
+{
+  "id": "fortnite-ai",
+  "title": "Fortnite AI",
+  "about": "an autonomous agent William built that plays Fortnite from raw screen pixels and loots chests in live matches",
+  "sections": [
+    {
+      "key": "summary",
+      "label": "is the two-sentence summary on the project's card, read before anything else",
+      "words": 35,
+      "notes": [
+        "an agent that plays Fortnite from raw screen pixels and opens chests in live matches",
+        "the goal: a Fortnite event where every chest has a 1 in 130,000 chance of dropping a token that unlocks the whole Item Shop for free",
+        "inputs: screen pixels; outputs: keyboard and mouse; runs on one consumer GPU"
+      ],
+      "opens": true
+    },
+    {
+      "key": "hook",
+      "label": "opens the writeup: the reason the project exists and what it is",
+      "words": 80,
+      "notes": [
+        "Fortnite was running an event: every chest you open has a 1 in 130,000 chance of dropping a token that unlocks the entire Item Shop for free",
+        "opening chests by hand for that would have meant skipping class, and I didn't want to skip my classes",
+        "so I built an autonomous agent that plays Fortnite from raw pixels and loots chests in live matches",
+        "it gets the same thing a player gets: the screen. It answers with keyboard and mouse",
+        "everything runs on a single consumer GPU, next to the game"
+      ],
+      "opens": true,
+      "claude_draft_unused": "Fortnite ran an event where every chest you open has a 1 in 130,000 chance of dropping a token that unlocks the entire Item Shop for free. Those odds call for a lot of chests, and opening them myself would have cost me my classes. So I built an agent that plays Fortnite for me. It sees only the screen, the same pixels I would, and it plays with the keyboard and mouse, in live matches, on one consumer GPU."
+    },
+    {
+      "key": "seeing",
+      "label": "explains how the agent turns a flat screenshot into a sense of the world around it",
+      "words": 130,
+      "notes": [
+        "a chest detector: a CNN trained on more than 40,000 composited game frames",
+        "for depth and for what each part of the screen is, I distilled two foundation models, Depth Anything V2 and SegFormer, into one small ResNet-18",
+        "that one network gives depth and sorts the screen into 10 classes (like sky, ground, wall, water, person) in about 20 ms, running beside the game",
+        "real distances from a single image with zero 3D labels: the character on screen is used as a ruler of known size, 3.2 m, and fitting a ground plane gives the height of every pixel",
+        "a free-space scan cuts the view ahead into 21 sectors and sorts what is in each: a step, something to jump, a wall, water, stairs, buildings"
+      ],
+      "claude_draft_unused": "A screenshot is flat, so the first job is getting depth back. A chest detector, a CNN trained on more than 40,000 composited game frames, finds the loot. For everything else I took two big foundation models, Depth Anything V2 for depth and SegFormer for labelling, and distilled them into one small ResNet-18. It gives depth and sorts every patch of the screen into one of 10 classes in about 20 ms, beside the running game. To turn that into metres without any 3D labels, it uses the character on screen as a 3.2 m ruler, and a ground-plane fit gives the height of every pixel. Then a 21-sector scan of the way ahead decides what each direction holds: a step, a jump, a wall, water, stairs or a building."
+    },
+    {
+      "key": "finding",
+      "label": "explains how the agent finds chests it can't see yet and remembers what worked",
+      "words": 90,
+      "notes": [
+        "chests in Fortnite make a sound, and the agent listens for it",
+        "it hears a chest's direction from one spot, then again from other spots as it moves, and where those directions cross is where the chest is",
+        "it keeps a live occupancy map: a map of which spots around it are open ground and which are blocked",
+        "it remembers, for each chest, whether going for it worked, and keeps that memory from one match to the next"
+      ],
+      "claude_draft_unused": "Chests in Fortnite make a sound, so the agent listens as well as looks. It takes the direction of the sound from a few different spots and triangulates where the chest must be. As it moves it fills in a live map of what is open and what is blocked, and it keeps score for each chest: which ones it reached and which ones it didn't. That memory carries over from one match to the next.",
+      "notes_r1": [
+        "chests make a sound in Fortnite, and the agent listens for it",
+        "it takes the direction of a chest's sound from several places and triangulates where the chest is",
+        "it keeps a live occupancy map of the area",
+        "it remembers, for each chest, whether going for it worked, and keeps that memory across matches"
+      ]
+    },
+    {
+      "key": "deciding",
+      "label": "explains how the agent decides what to do each moment",
+      "words": 90,
+      "notes": [
+        "a decision tick is one moment when the agent picks what to do next: which keys to press and which way to turn",
+        "the agent's moves come from a behaviour-cloned policy, a network that learned by imitating examples, trained on 189k decision ticks",
+        "a rule-based teacher, a set of rules, is the fallback",
+        "a world model predicts the next second of the scene, and whether the agent is about to get stuck"
+      ],
+      "claude_draft_unused": "Then it has to choose a move. A policy network makes the call. It learned by imitation, from 189k decision ticks, and a rule-based teacher is there as the fallback. Next to it runs a small world model that predicts the next second of the scene and whether the agent is about to get stuck.",
+      "notes_r1": [
+        "the agent's moves come from a behaviour-cloned policy: a network that learned by imitation, trained on 189k decision ticks",
+        "a rule-based teacher is the fallback",
+        "a world model predicts the next second of the scene and whether the agent is about to get stuck"
+      ]
+    },
+    {
+      "key": "landing",
+      "label": "explains how the agent gets from the battle bus to the ground where it wants to be",
+      "words": 70,
+      "notes": [
+        "every match starts on the battle bus, flying over the island",
+        "to steer the fall and the glider, the agent lines up the live map with a reference map using SIFT image matching",
+        "it reads the compass at the top of the screen with OCR",
+        "together these give closed-loop glider navigation: it corrects its heading toward the target all the way down"
+      ],
+      "claude_draft_unused": "Every match starts in the sky. The agent lines the live map up with a reference map using SIFT image matching, reads the compass off the top of the screen with OCR, and compares its heading with the bearing to its target. That closes the loop: it corrects course all the way down, head-first in free fall and then on the glider."
+    },
+    {
+      "key": "overlay",
+      "label": "ends the writeup by describing the debug overlay in the video and what it shows",
+      "words": 70,
+      "notes": [
+        "the video on LinkedIn has an overlay that shows what the agent sees and decides, frame by frame",
+        "the overlay's panels: depth, the 10-class scene map, the free-space fan, and a decision panel",
+        "the decision panel lists its state, which controller is in charge, the keys it is pressing, what it hears (for example 'chest heard +36 deg'), its target and its position",
+        "inputs: screen pixels; outputs: keyboard and mouse; all on a single consumer GPU"
+      ],
+      "claude_draft_unused": "The video has an overlay that shows exactly what it sees and decides, frame by frame: the depth map, the scene labels, the fan of free space ahead, and a decision panel that spells out its state, who is in control, the keys it's pressing, what it heard (\"chest heard +36 deg\") and where it's headed. Screen pixels in, keyboard and mouse out, all on one consumer GPU."
+    },
+    {
+      "key": "cap-chest",
+      "label": "is the caption under the first image, a frame from the video",
+      "words": 22,
+      "notes": [
+        "the frame shows the agent walking up to a glowing chest, with the game's SEARCH prompt next to it",
+        "in the decision panel underneath, the controller reads 'loot: search (own policy)' and the audio line reads 'chest heard +0 deg', meaning straight ahead"
+      ]
+    },
+    {
+      "key": "cap-beach",
+      "label": "is the caption under an image of the agent running on a beach",
+      "words": 22,
+      "notes": [
+        "the agent runs along a beach",
+        "the fan in the free-space panel shows which directions ahead are open",
+        "the decision panel says no chest is in view, but 'chest heard +36 deg': it is following a sound"
+      ]
+    },
+    {
+      "key": "cap-skydive",
+      "label": "is the caption under an image of the agent skydiving at the start of a match",
+      "words": 22,
+      "notes": [
+        "the agent dives head-down from the battle bus toward its target",
+        "the map panel lines the live map up with a reference map; the heading panel compares the compass, read with OCR, with the bearing to the target"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "summary": {"from": "ny-intern-hacks.summary", "k": 3, "edits": [
+    ["A causal context capsule is a Python prototype", "Causal Context Capsules is a Python prototype", "the project's name, not one capsule, is the prototype"],
+    ["finished about 47.5% faster than one without", "took about 47.5% less time than one without", "the source says total time was 47.5% lower, which is not the same as 47.5% faster"]
+  ]},
+  "hook": {"from": "ny-intern-hacks.hook", "k": 1},
+  "how": {"from": "ny-intern-hacks.how", "k": 2, "edits": [
+    ["a record of where the capsule came from", "a record of where it came from", "provenance is kept per belief"]
+  ]},
+  "numbers": {"from": "ny-intern-hacks.numbers", "k": 0, "edits": [
+    ["hand made sample data", "hand-made sample data", "hyphen only"]
+  ]},
+  "cap-chart": {"from": "ny-intern-hacks.cap-chart", "k": 1, "first_paragraph": true}
+}

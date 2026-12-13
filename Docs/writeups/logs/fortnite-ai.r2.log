@@ -1,0 +1,12 @@
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+loaded in 3.4s
+1 / 10  fortnite-ai.finding.r2 k=0  4.1s
+2 / 10  fortnite-ai.finding.r2 k=1  3.8s
+3 / 10  fortnite-ai.finding.r2 k=2  3.9s
+4 / 10  fortnite-ai.finding.r2 k=3  4.8s
+5 / 10  fortnite-ai.finding.r2 k=4  3.4s
+6 / 10  fortnite-ai.deciding.r2 k=0  3.8s
+7 / 10  fortnite-ai.deciding.r2 k=1  4.9s
+8 / 10  fortnite-ai.deciding.r2 k=2  4.6s
+9 / 10  fortnite-ai.deciding.r2 k=3  5.6s
+10 / 10  fortnite-ai.deciding.r2 k=4  4.2s

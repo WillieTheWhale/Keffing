@@ -1,0 +1,18 @@
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+loaded in 4.7s
+1 / 16  umbra.summary k=0  8.3s
+2 / 16  umbra.summary k=1  7.0s
+3 / 16  umbra.summary k=2  5.2s
+4 / 16  umbra.summary k=3  8.9s
+5 / 16  umbra.hook k=0  9.1s
+6 / 16  umbra.hook k=1  8.2s
+7 / 16  umbra.hook k=2  9.0s
+8 / 16  umbra.hook k=3  7.8s
+9 / 16  umbra.end k=0  5.3s
+10 / 16  umbra.end k=1  2.3s
+11 / 16  umbra.end k=2  2.5s
+12 / 16  umbra.end k=3  4.2s
+13 / 16  umbra.cap-og k=0  3.8s
+14 / 16  umbra.cap-og k=1  2.8s
+15 / 16  umbra.cap-og k=2  3.2s
+16 / 16  umbra.cap-og k=3  3.1s

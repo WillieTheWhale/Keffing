@@ -1,0 +1,38 @@
+{
+  "summary": {
+    "from": "argo.summary",
+    "k": 1,
+    "paragraph": 1
+  },
+  "hook": {
+    "from": "argo.hook",
+    "k": 3
+  },
+  "how": {
+    "from": "argo.how",
+    "k": 1,
+    "edits": [
+      [
+        "Argo is a research framework for testing a component of vision-language models, the projector, which sends an image encoder's output to the language model. It tries to change an image just enough so the projector behaves differently in a variety of ways.\n\n",
+        "",
+        "first paragraph re-introduces the project"
+      ],
+      [
+        "A person can't see the change, but the projector can.",
+        "A person can't see the change.",
+        "'the projector can' states a result; the code has only run on a mock model"
+      ]
+    ]
+  },
+  "end": {
+    "from": "argo.end",
+    "k": 1,
+    "edits": [
+      [
+        "A research framework in Python for testing how the projector, the little layer that passes an image encoder's output to a language model in a vision-language model, reacts to adversarial changes to the input image.\n\n",
+        "",
+        "first paragraph re-introduces the project"
+      ]
+    ]
+  }
+}

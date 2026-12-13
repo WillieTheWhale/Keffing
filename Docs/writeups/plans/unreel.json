@@ -1,0 +1,94 @@
+{
+  "id": "unreel",
+  "title": "Unreel",
+  "about": "a tweak William built for his own iPhone that changes the real Instagram app so it no longer has an endless feed of Reels or suggested posts",
+  "sections": [
+    {
+      "key": "summary",
+      "label": "is the two-sentence summary on the project's card, read before anything else",
+      "words": 35,
+      "notes": [
+        "Instagram without the infinite scroll, sideloaded onto my own iPhone",
+        "the Reels and Explore tabs are gone, a Reel can't swipe to the next one, and the home feed shows only accounts I follow",
+        "DMs, stories and posting all still work"
+      ],
+      "opens": true
+    },
+    {
+      "key": "hook",
+      "label": "opens the writeup: what it is and why William built it",
+      "words": 80,
+      "notes": [
+        "I wanted Instagram for keeping up with friends, without the parts built to keep me scrolling",
+        "Unreel is a tweak that changes the real Instagram app on my own iPhone, installed by sideloading instead of from the App Store",
+        "it takes out the Reels tab, the Explore tab, the endless swipe from one Reel to the next, and the suggested posts at the bottom of the feed",
+        "it's for my phone only. It isn't distributed and isn't on the App Store"
+      ],
+      "opens": true
+    },
+    {
+      "key": "changes",
+      "label": "describes exactly what is different when you use it, and what still works",
+      "words": 100,
+      "notes": [
+        "the tab bar has three tabs: Home, Create and Profile. Reels and Explore are gone, and the three tabs spread out evenly so there's no gap",
+        "if a friend sends me a Reel in a DM, it still opens and plays. I can like it, comment or share it. But swiping up does nothing, so one Reel can't turn into twenty",
+        "the home feed shows only accounts I follow: no suggested posts, no ads, no 'For You' section at the end, no suggested Reels",
+        "DMs, stories, posting, notifications and settings all work normally",
+        "it doesn't touch Instagram's network traffic at all; the changes are only in what the app shows"
+      ]
+    },
+    {
+      "key": "how",
+      "label": "explains how the tweak works, in plain words",
+      "words": 110,
+      "notes": [
+        "an iPhone app is a compiled program, so to change it you need to know the names of its parts",
+        "I got those names by running class-dump on a decrypted copy of the Instagram app, which lists the classes and methods inside it",
+        "the tweak is written with Theos, the usual toolkit for iOS tweaks, as three small hook files: one for the tab bar, one for Reels scrolling, one for the home feed",
+        "a hook catches the moment Instagram is about to do something, like build the tab bar or load the next Reel, and changes what happens",
+        "an open-source tweak called SCInsta already knew many of the right class names. I used it as a reference manual but shipped none of its code, so the tweak stays small and easy to check"
+      ]
+    },
+    {
+      "key": "treadmill",
+      "label": "tells the ongoing cost: Instagram keeps updating, and how the project keeps up",
+      "words": 100,
+      "notes": [
+        "Meta ships a new version of Instagram every one to two weeks, and an update can rename the very classes the tweak hooks",
+        "so the project has a checklist of 10 acceptance tests, things like: three tabs after a cold launch, a Reel from a DM that can't be swiped past, no suggested posts at the end of the feed",
+        "the build is one command, and the plan budgets about 5 minutes when an update changes nothing and about 20 minutes when a class gets renamed",
+        "I built it with Claude Code in a loop: Claude searched the app's class list for names, edited the hooks, built and installed the app; I checked the phone and answered pass or fail, because Claude can't see the phone's screen"
+      ]
+    },
+    {
+      "key": "end",
+      "label": "ends the writeup with the honest costs of using it",
+      "words": 70,
+      "notes": [
+        "it isn't free of hassle: with a free Apple ID a sideloaded app's signature expires every 7 days and has to be renewed",
+        "to make that painless I made a small Mac app, the Sideload Station, that signs and installs the finished app on the phone with one click",
+        "Meta can flag modified apps, and I decided to accept that risk",
+        "the first version was built in May 2026, and the home feed was limited to followed accounts in June"
+      ]
+    },
+    {
+      "key": "cap-station",
+      "label": "is the caption under the icon of the Sideload Station Mac app",
+      "words": 15,
+      "notes": [
+        "the icon of the Sideload Station, the small Mac app that signs the tweaked Instagram and installs it on my phone with one click"
+      ]
+    },
+    {
+      "key": "cap-tabs",
+      "label": "is the caption under a simple diagram of the bottom tab bar after the tweak",
+      "words": 15,
+      "notes": [
+        "the bottom tab bar after the tweak: three tabs, Home, Create and Profile",
+        "the Reels and Explore tabs are gone",
+        "a diagram, not a screenshot"
+      ]
+    }
+  ]
+}

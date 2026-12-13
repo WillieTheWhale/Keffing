@@ -1,0 +1,49 @@
+{
+  "id": "argo",
+  "title": "Argo",
+  "about": "a Python research framework William wrote for testing how the projector, the small layer that hands an image encoder's output to a language model inside a vision-language model, reacts to tiny adversarial changes in an image",
+  "sections": [
+    {
+      "key": "summary",
+      "label": "is the two-sentence summary on the project's card, read before anything else",
+      "words": 35,
+      "notes": [
+        "a Python framework for testing how the projector in a vision-language model reacts to tiny, deliberate changes in an image",
+        "the projector is the small layer that hands the image encoder's output to the language model",
+        "it has three attacks and analyzers for four kinds of projector, and so far it has only run on a mock model"
+      ],
+      "opens": true
+    },
+    {
+      "key": "hook",
+      "label": "opens the writeup: what the projector is and what Argo tests",
+      "words": 85,
+      "notes": [
+        "vision-language models such as LLaVA and BLIP-2 read an image in two steps: an image encoder turns it into features, and a small layer called the projector turns those features into something the language model can read",
+        "Argo is my framework for testing that projector: how far its output moves when the image changes by an amount too small to see",
+        "papers on this suggest the projector can be more sensitive to these changes than the image encoder itself, and I wanted a tool to measure it"
+      ],
+      "opens": true
+    },
+    {
+      "key": "how",
+      "label": "explains what the framework does",
+      "words": 100,
+      "notes": [
+        "it has three attacks. The Feature Divergence Attack pushes the projector's output as far as it can from the normal output. The Cross-Modal Misalignment Attack pulls the image and the text apart. The Visual Token Attack goes after the tokens the language model actually sees",
+        "by default every change is capped at 8/255 per pixel, which a person can't see, and found with 100 steps of PGD, the standard way to search for such changes",
+        "analyzers cover four projector designs: linear, MLP, Q-Former and Perceiver",
+        "it's about 6,700 lines of Python, with a Flask API, a small web front end and about 850 lines of tests"
+      ]
+    },
+    {
+      "key": "end",
+      "label": "ends the writeup honestly: what isn't done yet, and a note about the name",
+      "words": 60,
+      "notes": [
+        "so far it has only run on a mock model built with NumPy; plugging in real models like LLaVA and BLIP-2 is the next phase, and it isn't done",
+        "the Argo repository on GitHub is something else with the same name: the landing page for an AI phone assistant I worked on with a small team"
+      ]
+    }
+  ]
+}

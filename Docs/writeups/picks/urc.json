@@ -1,0 +1,9 @@
+{
+  "summary": {"from": "urc.summary", "k": 3},
+  "hook": {"from": "urc.hook", "k": 3, "edits": [
+    ["October 2-3, 2026", "October 2–3, 2026", "en dash only"]
+  ]},
+  "how": {"from": "urc.how", "k": 1},
+  "end": {"from": "urc.end", "k": 1, "paragraph": 1},
+  "cap-home": {"from": "urc.cap-home", "k": 1, "first_paragraph": true}
+}

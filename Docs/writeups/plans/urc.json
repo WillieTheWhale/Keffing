@@ -1,0 +1,54 @@
+{
+  "id": "urc",
+  "title": "Undergraduate Research Conference",
+  "about": "the website of the Undergraduate Research Conference at UNC Chapel Hill (URC@UNC), which William designed and built as the conference's director of technology",
+  "sections": [
+    {
+      "key": "summary",
+      "label": "is the two-sentence summary on the project's card, read before anything else",
+      "words": 35,
+      "notes": [
+        "the website of URC@UNC, the first Undergraduate Research Conference at UNC Chapel Hill, which I designed and built as its director of technology",
+        "a Next.js site exported as static pages and deployed to GitHub Pages"
+      ],
+      "opens": true
+    },
+    {
+      "key": "hook",
+      "label": "opens the writeup: the conference and William's part",
+      "words": 75,
+      "notes": [
+        "URC@UNC is a research conference for undergraduates, run by undergraduates; its first edition was planned for October 2–3, 2026 in Chapel Hill",
+        "I was its director of technology: I designed the conference logo and built the website, uncurc.com"
+      ],
+      "opens": true
+    },
+    {
+      "key": "how",
+      "label": "explains how the site is built and checked",
+      "words": 90,
+      "notes": [
+        "it's built with Next.js and React, exported as a static site, and deployed to GitHub Pages by GitHub Actions",
+        "smooth scrolling and motion come from Lenis and Framer Motion",
+        "it has six pages: home, about, the conference, get involved, sponsors and contact",
+        "to check it, I took full-page screenshots of every page at phone, tablet, desktop and wide sizes"
+      ]
+    },
+    {
+      "key": "end",
+      "label": "ends the writeup with the plan the site lays out",
+      "words": 45,
+      "notes": [
+        "the site lays out the plan: three tracks (STEM, social sciences, and humanities and arts), two days, three workshops and 200 planned attendees"
+      ]
+    },
+    {
+      "key": "cap-home",
+      "label": "is the caption under a screenshot of the site's front page",
+      "words": 12,
+      "notes": [
+        "the front page of uncurc.com, with the dates of the first conference"
+      ]
+    }
+  ]
+}

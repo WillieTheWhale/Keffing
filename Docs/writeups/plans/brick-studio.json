@@ -1,0 +1,58 @@
+{
+  "id": "brick-studio",
+  "title": "Brick Studio",
+  "about": "a desktop app William built for the Gemini 3 Hackathon that turns a text description into a complete Roblox game using Google Gemini",
+  "sections": [
+    {
+      "key": "summary",
+      "label": "is the two-sentence summary on the project's card, read before anything else",
+      "words": 35,
+      "notes": [
+        "a desktop app that turns a plain-text description into a complete Roblox game, using Google Gemini",
+        "you describe the game in a chat, watch it get planned, built, scripted and checked, then open the file in Roblox Studio"
+      ],
+      "opens": true
+    },
+    {
+      "key": "hook",
+      "label": "opens the writeup: the problem and what Brick Studio does",
+      "words": 85,
+      "notes": [
+        "making a Roblox game normally means learning Luau, Roblox's programming language, and its APIs, placing every part by hand and writing all the game logic yourself",
+        "Brick Studio turns that into a conversation: you describe the game you want in a chat panel, and it builds it",
+        "you watch it work through six phases, plan, structure, scripts, polish, validate and export, then open the finished .rbxlx file in Roblox Studio",
+        "I built it for the Gemini 3 Hackathon"
+      ],
+      "opens": true
+    },
+    {
+      "key": "how",
+      "label": "explains how it works inside",
+      "words": 100,
+      "notes": [
+        "it's a desktop app built with Electron and React, and the model behind it is Gemini 3 Pro",
+        "nine agents split the work: an orchestrator, a planner, a builder and a scripter, plus agents for the interface, physics, optimizing, checking the result and asking you questions",
+        "the model works in a loop, calling tools again and again, up to 50 times by default; the idea came from how Claude Code works",
+        "every script it writes is parsed and checked against security rules before it goes into the game",
+        "it has templates for eight genres: tycoon, obby, simulator, shooter, RPG, racing, horror and social"
+      ]
+    },
+    {
+      "key": "end",
+      "label": "ends the writeup with one test run and where the project stands",
+      "words": 55,
+      "notes": [
+        "one recorded test build was a Pizza Factory Tycoon: it created 38 objects and 2 scripts and finished all 13 of its steps",
+        "it isn't released; you run it from the source code with your own Gemini API key"
+      ]
+    },
+    {
+      "key": "cap-logo",
+      "label": "is the caption under the app's logo",
+      "words": 12,
+      "notes": [
+        "the Brick Studio app logo, a red brick"
+      ]
+    }
+  ]
+}

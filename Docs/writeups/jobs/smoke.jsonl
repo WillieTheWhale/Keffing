@@ -1,0 +1,1 @@
+{"id": "smoke", "n": 1, "temp": 0.8, "max_tokens": 120, "messages": [{"role": "system", "content": "You write short, plain, friendly prose."}, {"role": "user", "content": "In two sentences, say what a chest is in a video game like Fortnite."}]}

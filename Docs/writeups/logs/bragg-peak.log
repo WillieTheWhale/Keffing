@@ -1,0 +1,26 @@
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section'}
+loaded in 4.5s
+1 / 24  bragg-peak.summary k=0  14.1s
+2 / 24  bragg-peak.summary k=1  8.3s
+3 / 24  bragg-peak.summary k=2  9.7s
+4 / 24  bragg-peak.summary k=3  7.0s
+5 / 24  bragg-peak.hook k=0  6.7s
+6 / 24  bragg-peak.hook k=1  8.3s
+7 / 24  bragg-peak.hook k=2  8.8s
+8 / 24  bragg-peak.hook k=3  10.4s
+9 / 24  bragg-peak.how k=0  9.4s
+10 / 24  bragg-peak.how k=1  16.7s
+11 / 24  bragg-peak.how k=2  13.6s
+12 / 24  bragg-peak.how k=3  12.9s
+13 / 24  bragg-peak.claims k=0  11.3s
+14 / 24  bragg-peak.claims k=1  9.2s
+15 / 24  bragg-peak.claims k=2  6.1s
+16 / 24  bragg-peak.claims k=3  6.8s
+17 / 24  bragg-peak.end k=0  15.4s
+18 / 24  bragg-peak.end k=1  11.5s
+19 / 24  bragg-peak.end k=2  13.3s
+20 / 24  bragg-peak.end k=3  11.6s
+21 / 24  bragg-peak.cap-curve k=0  5.2s
+22 / 24  bragg-peak.cap-curve k=1  7.6s
+23 / 24  bragg-peak.cap-curve k=2  4.4s
+24 / 24  bragg-peak.cap-curve k=3  6.0s

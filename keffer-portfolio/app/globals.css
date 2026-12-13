@@ -777,3 +777,62 @@ html.lenis, html.lenis body {
   background-color: rgba(0, 153, 255, 0.15);
   color: var(--fg-black);
 }
+
+/* ===========================
+   PROJECT WRITEUPS (content/writeups/<id>.md, rendered by CaseStudy)
+   =========================== */
+.writeup { color: #1A1A1A; }
+.writeup > p,
+.writeup > ul,
+.writeup > blockquote {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 17px;
+  line-height: 1.75;
+  margin: 0 0 1.15em;
+}
+.writeup > p:first-child { font-size: 19px; line-height: 1.65; }
+.writeup > ul { padding-left: 1.1em; list-style: square; }
+.writeup > ul li { margin-bottom: 0.35em; }
+.writeup > ul li::marker { color: rgba(0, 0, 0, 0.4); }
+.writeup > blockquote {
+  border-left: 2px solid #000;
+  padding-left: 16px;
+  font-style: italic;
+}
+.writeup-h { margin: 2.4em 0 1em; }
+.writeup-h h2 {
+  font-family: var(--font-mono);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
+  color: rgba(0, 0, 0, 0.7);
+  white-space: nowrap;
+  margin: 0;
+}
+.writeup figure { margin: 1.8em 0 2em; }
+.writeup figure img { display: block; width: 100%; height: auto; }
+.writeup figcaption {
+  font-family: var(--font-mono);
+  font-style: italic;
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: rgba(0, 0, 0, 0.6);
+  margin-top: 8px;
+}
+.writeup-code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  background: rgba(0, 0, 0, 0.06);
+  padding: 0.1em 0.35em;
+}
+.writeup-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(0, 0, 0, 0.4);
+}
+.writeup-link:hover { text-decoration-color: #000; }

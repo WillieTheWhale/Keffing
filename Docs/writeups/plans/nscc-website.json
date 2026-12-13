@@ -1,0 +1,54 @@
+{
+  "id": "nscc-website",
+  "title": "NSCC Carolina Website",
+  "about": "the website of the Natural Sciences Computing Club at UNC Chapel Hill, a club William co-founded and co-leads; he built most of the site",
+  "sections": [
+    {
+      "key": "summary",
+      "label": "is the two-sentence summary on the project's card, read before anything else",
+      "words": 35,
+      "notes": [
+        "the website of UNC's Natural Sciences Computing Club, which I co-founded: a plain HTML, CSS and JavaScript site at nsccatunc.org",
+        "its application and contact forms run on Google Apps Script, so the site needs no server"
+      ],
+      "opens": true
+    },
+    {
+      "key": "hook",
+      "label": "opens the writeup: the club and the site",
+      "words": 80,
+      "notes": [
+        "the Natural Sciences Computing Club teaches computing to natural-sciences students through peer-led workshops, projects and mentorship, and you don't need to be a CS major",
+        "I'm one of its founders and co-presidents, with Osman Taka, and I built most of its website, nsccatunc.org"
+      ],
+      "opens": true
+    },
+    {
+      "key": "how",
+      "label": "explains how the site works",
+      "words": 100,
+      "notes": [
+        "it's a static site in plain HTML, CSS and JavaScript, hosted on GitHub Pages",
+        "the application form sends answers to a Google Sheet and resumes to Google Drive through a Google Apps Script web app; the page posts through a hidden frame and waits for a message back, so there's no server to run",
+        "the contact form is another small Apps Script that sends an email and stores nothing",
+        "a redesign in July 2026 brought new type, a header styled like a journal cover, the two forms and a new logo"
+      ]
+    },
+    {
+      "key": "end",
+      "label": "ends the writeup with what's on the site now",
+      "words": 45,
+      "notes": [
+        "the projects section shows three club projects: a simulator of neurons falling into sync, quantum tunnelling, and BraggPeek, a model of proton beams"
+      ]
+    },
+    {
+      "key": "cap-home",
+      "label": "is the caption under a screenshot of the site's front page",
+      "words": 15,
+      "notes": [
+        "the front page of nsccatunc.org, with the club name set like a journal cover"
+      ]
+    }
+  ]
+}

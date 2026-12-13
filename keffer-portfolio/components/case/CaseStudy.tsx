@@ -5,6 +5,85 @@ import { Project } from "@/content/projects";
 import { SKY_PHOTOS_FULL } from "@/lib/fragments";
 import { hashSlug } from "@/lib/generative";
 import SeededPageShell from "@/components/shared/SeededPageShell";
+import { readingMinutes, type Block, type Inline } from "@/lib/writeup";
+
+function Inlines({ inl }: { inl: Inline[] }) {
+  return (
+    <>
+      {inl.map((x, i) =>
+        x.k === "b" ? (
+          <strong key={i} style={{ fontWeight: 600 }}>{x.text}</strong>
+        ) : x.k === "i" ? (
+          <em key={i}>{x.text}</em>
+        ) : x.k === "code" ? (
+          <code key={i} className="writeup-code">{x.text}</code>
+        ) : x.k === "a" ? (
+          <a
+            key={i}
+            href={x.href}
+            className="writeup-link"
+            {...(/^https?:/.test(x.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          >
+            {x.text}
+          </a>
+        ) : (
+          <span key={i}>{x.text}</span>
+        )
+      )}
+    </>
+  );
+}
+
+/** The long-form writeup: headings, prose, figures with captions. */
+function Writeup({ blocks }: { blocks: Block[] }) {
+  return (
+    <div className="writeup">
+      {blocks.map((b, i) => {
+        switch (b.t) {
+          case "h":
+            return (
+              <div key={i} className="caption-rule writeup-h">
+                <h2>{b.text}</h2>
+                <i />
+              </div>
+            );
+          case "p":
+            return (
+              <p key={i}>
+                <Inlines inl={b.inl} />
+              </p>
+            );
+          case "quote":
+            return (
+              <blockquote key={i}>
+                <Inlines inl={b.inl} />
+              </blockquote>
+            );
+          case "ul":
+            return (
+              <ul key={i}>
+                {b.items.map((it, j) => (
+                  <li key={j}>
+                    <Inlines inl={it} />
+                  </li>
+                ))}
+              </ul>
+            );
+          case "img":
+            return (
+              <figure key={i}>
+                <div className="sky-print">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={b.src} alt={b.alt} loading="lazy" decoding="async" />
+                </div>
+                {b.caption && <figcaption>{b.caption}</figcaption>}
+              </figure>
+            );
+        }
+      })}
+    </div>
+  );
+}
 
 /**
  * Case study template — SIGNAL/NOISE roadmap W8-9.
@@ -17,9 +96,11 @@ import SeededPageShell from "@/components/shared/SeededPageShell";
 interface CaseStudyProps {
   project: Project;
   kind: "experience" | "project";
+  /** Parsed content/writeups/<id>.md; without one the page shows the summary only. */
+  writeup?: Block[];
 }
 
-export default function CaseStudy({ project, kind }: CaseStudyProps) {
+export default function CaseStudy({ project, kind, writeup }: CaseStudyProps) {
   const heroSky = useMemo(
     () => SKY_PHOTOS_FULL[hashSlug(project.id) % SKY_PHOTOS_FULL.length],
     [project.id]
@@ -88,6 +169,12 @@ export default function CaseStudy({ project, kind }: CaseStudyProps) {
             <div className="caption-rule mb-3"><span>stack</span><i /></div>
             <p className="typed-list">{project.tags.map((t) => t.toLowerCase()).join(" / ")}</p>
           </div>
+          {writeup && (
+            <div>
+              <div className="caption-rule mb-3"><span>read</span><i /></div>
+              <p className="typed-list">{readingMinutes(writeup)} min</p>
+            </div>
+          )}
           {(project.url || project.github) && (
             <div>
               <div className="caption-rule mb-3"><span>channels</span><i /></div>
@@ -104,12 +191,16 @@ export default function CaseStudy({ project, kind }: CaseStudyProps) {
         </aside>
 
         <article className="content-panel max-w-[720px]">
-          <p
-            className="font-sans"
-            style={{ fontSize: "17px", lineHeight: 1.75, color: "#1A1A1A" }}
-          >
-            {project.description}
-          </p>
+          {writeup ? (
+            <Writeup blocks={writeup} />
+          ) : (
+            <p
+              className="font-sans"
+              style={{ fontSize: "17px", lineHeight: 1.75, color: "#1A1A1A" }}
+            >
+              {project.description}
+            </p>
+          )}
         </article>
       </div>
     </SeededPageShell>
