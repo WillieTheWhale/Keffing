@@ -1,19 +1,74 @@
 {
-  "summary": {"from": "ai-safety.summary.r2", "k": 3, "edits": [
-    ["and so on, then do the later models pick answers that people prefer?", "and so on, do the later models still pick the answers people prefer?", "grammar ('then do'); 'still' is in the notes"]
-  ]},
-  "intro": {"from": "ai-safety.intro.r3", "k": 0, "edits": [
-    ["called UNC Qwen.", "called [UNC Qwen](/work/unc-qwen).", "link only"],
-    ["December 14 to 19, 2026 I took", "December 14 to 19, 2026, I took", "comma only"]
-  ]},
-  "shutdown": {"from": "ai-safety.shutdown.r2", "k": 2},
-  "question": {"from": "ai-safety.question.r2", "k": 0, "edits": [
-    ["too smart to let people check their answers", "too capable for people to check their answers directly", "'too smart to let people check' implies the models refuse; the point is that people can't judge the answers (notes)"]
-  ]},
-  "plan": {"from": "ai-safety.plan.r2", "k": 0, "edits": [
-    ["(0.6 billion to 14 billion)", "(0.6 billion to 14 billion parameters)", "unit missing"],
-    ["\n\nThis is the technical AI safety course run by BlueDot Impact in December 2026, and the research question it left me with.", "", "re-introduces the page"]
-  ]},
+  "summary": {
+    "from": "ai-safety.summary.r2",
+    "k": 3,
+    "edits": [
+      [
+        "and so on, then do the later models pick answers that people prefer?",
+        "and so on, do the later models still pick the answers people prefer?",
+        "grammar ('then do'); 'still' is in the notes"
+      ]
+    ]
+  },
+  "intro": {
+    "from": "ai-safety.intro.r3",
+    "k": 0,
+    "edits": [
+      [
+        "called UNC Qwen.",
+        "called [UNC Qwen](/work/unc-qwen).",
+        "link only"
+      ],
+      [
+        "December 14 to 19, 2026 I took",
+        "December 14 to 19, 2026, I took",
+        "comma only"
+      ]
+    ]
+  },
+  "shutdown": {
+    "from": "ai-safety.shutdown.r2",
+    "k": 2,
+    "edits": [
+      [
+        "a set of maths problems to solve",
+        "a set of math problems to solve",
+        "American spelling (my notes said 'maths')"
+      ],
+      [
+        "finish the maths problems",
+        "finish the math problems",
+        "American spelling"
+      ]
+    ]
+  },
+  "question": {
+    "from": "ai-safety.question.r2",
+    "k": 0,
+    "edits": [
+      [
+        "too smart to let people check their answers",
+        "too capable for people to check their answers directly",
+        "'too smart to let people check' implies the models refuse; the point is that people can't judge the answers (notes)"
+      ]
+    ]
+  },
+  "plan": {
+    "from": "ai-safety.plan.r2",
+    "k": 0,
+    "edits": [
+      [
+        "(0.6 billion to 14 billion)",
+        "(0.6 billion to 14 billion parameters)",
+        "unit missing"
+      ],
+      [
+        "\n\nThis is the technical AI safety course run by BlueDot Impact in December 2026, and the research question it left me with.",
+        "",
+        "re-introduces the page"
+      ]
+    ]
+  },
   "_rejects": {
     "round": "Round 2 (2026-12-20) after the user called round 1 vague AI slop and too long: plain-voice system prompt, no voice sample, no headings, about 400 words. Round 1 picks are in git history (b927624).",
     "summary": "k0 repeats itself three times; k1 'If I train a small AI model' (William trains nothing); k2 wordier",

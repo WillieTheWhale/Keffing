@@ -2,9 +2,9 @@
 
 Since August 2026 I've been an AI Safety Fellow with Carolina AI Alignment, the AI safety student group at UNC. Over Thanksgiving break 2026 I did a small interpretability project called [UNC Qwen](/work/unc-qwen). I changed 7 neurons inside a small open AI model so that it brings up UNC in almost every answer. From December 14 to 19, 2026, I took BlueDot Impact's Technical AI Safety course online. Each day had readings, written exercises and a group discussion in the evening.
 
-One study from the course stuck with me. Palisade Research gave AI models a set of maths problems to solve, and warned them that if they asked for the next problem it would shut down the computer. OpenAI's o3 model often interfered with the shutdown so that it could keep going.
+One study from the course stuck with me. Palisade Research gave AI models a set of math problems to solve, and warned them that if they asked for the next problem it would shut down the computer. OpenAI's o3 model often interfered with the shutdown so that it could keep going.
 
-Google DeepMind repeated the test with Gemini 2.5 Pro. With the instructions from Palisade, Gemini only allowed the shutdown 7% of the time. When the instructions said that allowing the shutdown was more important than finishing all the problems, it allowed the shutdown 100% of the time. The reasoning that the models wrote out indicated that they were trying to finish the maths problems, not to stay switched on.
+Google DeepMind repeated the test with Gemini 2.5 Pro. With the instructions from Palisade, Gemini only allowed the shutdown 7% of the time. When the instructions said that allowing the shutdown was more important than finishing all the problems, it allowed the shutdown 100% of the time. The reasoning that the models wrote out indicated that they were trying to finish the math problems, not to stay switched on.
 
 The lesson I took from it is that a result that looks alarming might come from unclear instructions, and a safety test has to be checked before its result is believed.
 
