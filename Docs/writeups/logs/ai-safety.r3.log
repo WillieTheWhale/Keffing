@@ -1,0 +1,6 @@
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved'}
+loaded in 3.5s
+1 / 4  ai-safety.intro.r3 k=0  5.0s
+2 / 4  ai-safety.intro.r3 k=1  6.0s
+3 / 4  ai-safety.intro.r3 k=2  6.2s
+4 / 4  ai-safety.intro.r3 k=3  4.8s

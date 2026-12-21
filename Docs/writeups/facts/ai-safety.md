@@ -16,7 +16,7 @@ Sources (all in /Users/williamkeffer/NerdsInc/Personal_Projects/technical_safety
 - BlueDot Impact's Technical AI Safety course. Six units, one a day, December 14–19, 2026. [MEM]
 - Each unit: readings and videos, written exercises, and a group discussion that evening, online. [MEM]
 - Unit titles: 1 "The technical challenge with AI", 2 "Training safer models", 3 "Detecting danger", 4 "Understanding AI", 6 "Start contributing". Unit 5's pages: "Assuming harm", "Building defences", "Break the kill chain". [SESS]
-- Certificate page (read 2026-12-20, screenshot saved as keffer-portfolio/public/assets/projects/ai-safety/certificate.jpg): "Professional certification, Technical AI Safety, awarded to William Keffer"; "a 30-hour program with BlueDot Impact"; issued December 19, 2026. [CERT]
+- Certificate page (read 2026-12-20, screenshot used in round 1, removed in round 2 at the user's request): "Professional certification, Technical AI Safety, awarded to William Keffer"; "a 30-hour program with BlueDot Impact"; issued December 19, 2026. [CERT]
 - The course showed 100% after Unit 6; the certificate unlocked after the 1-pager and the feedback form. Certificate: https://bluedot.org/certification?id=recyFouFQMHVyBEap [MEM][SESS]
 - What he found most valuable: a shared reading list, so everyone in a discussion had the same context and could see which works the field considers most important; and a discussion-heavy format, so he kept having to talk and respond to other people's points. [FB valuable]
 - "Before this course, my interest in AI safety was just an interest. After this course, it's a research project." [FB testimonial_v2]

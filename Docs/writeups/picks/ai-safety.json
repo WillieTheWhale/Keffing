@@ -1,30 +1,25 @@
 {
-  "summary": {"from": "ai-safety.summary", "k": 2, "edits": [
-    ["Every evening there was reading, written exercises and a group discussion.", "Every day had readings, written exercises and a group discussion.", "only the discussion was in the evening; readings and exercises were through the day (fact sheet: the course)"]
+  "summary": {"from": "ai-safety.summary.r2", "k": 3, "edits": [
+    ["and so on, then do the later models pick answers that people prefer?", "and so on, do the later models still pick the answers people prefer?", "grammar ('then do'); 'still' is in the notes"]
   ]},
-  "hook": {"from": "ai-safety.hook", "k": 2, "edits": [
-    ["December 14-19, 2026", "December 14–19, 2026", "en dash only"],
-    ["The project is called UNC Qwen.", "The project is called [UNC Qwen](/work/unc-qwen).", "link only"]
+  "intro": {"from": "ai-safety.intro.r3", "k": 0, "edits": [
+    ["called UNC Qwen.", "called [UNC Qwen](/work/unc-qwen).", "link only"],
+    ["December 14 to 19, 2026 I took", "December 14 to 19, 2026, I took", "comma only"]
   ]},
-  "cap-cert": {"from": "ai-safety.cap-cert", "k": 2, "first_paragraph": true},
-  "grown": {"from": "ai-safety.grown", "k": 0, "edits": [
-    ["OpenAI's o3 told METR whether its plan to cheat matched what the user wanted, and said no 10 out of 10 times.", "When METR asked OpenAI's o3 whether its plan to cheat matched what the user wanted, it said no 10 out of 10 times.", "garbled: METR asked, o3 answered (fact sheet: METR 2025)"]
+  "shutdown": {"from": "ai-safety.shutdown.r2", "k": 2},
+  "question": {"from": "ai-safety.question.r2", "k": 0, "edits": [
+    ["too smart to let people check their answers", "too capable for people to check their answers directly", "'too smart to let people check' implies the models refuse; the point is that people can't judge the answers (notes)"]
   ]},
-  "shutdown": {"from": "ai-safety.shutdown", "k": 0},
-  "layers": {"from": "ai-safety.layers", "k": 2},
-  "question": {"from": "ai-safety.question", "k": 1, "edits": [
-    ["chain?'.", "chain?'", "punctuation only"]
+  "plan": {"from": "ai-safety.plan.r2", "k": 0, "edits": [
+    ["(0.6 billion to 14 billion)", "(0.6 billion to 14 billion parameters)", "unit missing"],
+    ["\n\nThis is the technical AI safety course run by BlueDot Impact in December 2026, and the research question it left me with.", "", "re-introduces the page"]
   ]},
-  "next": {"from": "ai-safety.next", "k": 1},
   "_rejects": {
-    "summary": "k0 copies the notes and pastes the voice sample (houseplants); k1 says the course was 'taught in person' (it was online); k3 invents 'Here's how it's going' and 'I wanted to know what AI safety research is like'",
-    "hook": "k0/k1 copy the notes nearly word for word; k3 opens 'This is the result of my interest', re-introducing the page",
-    "cap-cert": "all four add an invented second paragraph ('It was great', 'My friends are busy', 'I'm not sure if I want to do more AI safety', 'interested ... for about a year'); k1 first paragraph invents 'about a year'; k3 'the course I wrote about above'. First paragraph of k2 kept.",
-    "grown": "k1 invents 'got me thinking about what we could see if the model was cheating'; k2 fine but opens on the conclusion; k3 flips the chess story ('edited the game's files so it was losing')",
-    "shutdown": "k1-k3 equivalent; k0 reads best",
-    "layers": "k0 'Control doesn't need to know' (garbled), 'take away'; k1 prints a heading 'Unit 5: Defences (again)'; k3 drops which unit",
-    "question": "k0 re-introduces the course and the writeup; k2 'OpenAI trained a small model to teach a big one' (it used a small model as the supervisor); k3 'lose track of what they want' changes the argument",
-    "next": "k0 drops 'plain' from 'plain labels fade first', which reverses the guess; k2/k3 end on a fragment",
-    "length": "every section ran 30-60% over target; total about 840 words, under the 1,000 ceiling, so kept rather than regenerated"
+    "round": "Round 2 (2026-12-20) after the user called round 1 vague AI slop and too long: plain-voice system prompt, no voice sample, no headings, about 400 words. Round 1 picks are in git history (b927624).",
+    "summary": "k0 repeats itself three times; k1 'If I train a small AI model' (William trains nothing); k2 wordier",
+    "intro": "r2 k0-k3 all third person ('William has been'), so rerun as r3 with first-person notes; r3 k1 adds 'which I'm currently working on' (not started); r3 k2 invents the question 'how to get more diverse feedback'; r3 k3 fine, k0 picked as shorter",
+    "shutdown": "k0/k1 third person; k3 garbled ('Gemini was allowed the shutdown', 'often included OpenAI's o3')",
+    "question": "k1/k2 third person, k1 adds 'more accurate than you are'; k3 adds 'People want to use AI models for important things' and 'will soon' (notes: may)",
+    "plan": "k1 invents 4.5B and 11B sizes and parallel computers; k2 third person, invents a question about 'necessity and contingency'; k3 third person, invents 'things it gets right about the future'"
   }
 }

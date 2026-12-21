@@ -39,8 +39,11 @@ export const experience: Project[] = [
     // the page is content/writeups/ai-safety.md, a reflection on BlueDot's course.
     id: "ai-safety",
     title: "AI Safety",
-    description: "In December 2026 I took BlueDot Impact's Technical AI Safety course. Six units in six days. Every day had readings, written exercises and a group discussion. I came out with one research question. Can small models keep teaching bigger ones what people want, along a chain of models from 0.6B to 14B?",
+    description: "In December 2026 I took a six-day course in technical AI safety from BlueDot Impact. The course left me with a research question. If a small AI model trains a bigger one, which trains a bigger one, and so on, do the later models still pick the answers people prefer?",
     tags: ["Alignment", "Evaluations", "Interpretability", "AI Control", "Weak-to-Strong"],
+    coverImage: withBase("/assets/projects/ai-safety/bluedot.jpg"),
+    coverImageAlt:
+      "The BlueDot Impact logo on ivory paper, surrounded by old scientific engravings: a star chart, a fern, an anatomical hand, a telescope, a nautilus shell, a lens diagram and planetary orbits",
     sceneHints: {
       burstDirection: 120,
       accentDensity: 0.2,

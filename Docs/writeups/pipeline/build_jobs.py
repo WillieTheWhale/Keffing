@@ -2,7 +2,8 @@
 
     python3 build_jobs.py plans/<id>.json jobs/<id>.jsonl [--n 4] [--only KEY,KEY] [--round 2]
 
-A plan is JSON: {"id", "title", "about" (one line on what the project is), "sections": [
+A plan is JSON: {"id", "title", "about" (one line on what the project is), optional "system" (replaces
+SYSTEM) and "voice": false (drops the voice sample), "sections": [
   {"key", "label" (what this part of the writeup does), "words" (target), "notes": [facts],
    "draft" (optional rough draft by Claude for Cadence to rewrite), "opens" (bool: first section),
    "feedback" (optional: what to fix, for a revision round), "previous" (optional text to revise)}]}
@@ -77,7 +78,7 @@ def job_for(plan, sec, n, seed, round_no):
         "max_tokens": int(sec["words"] * 2.2) + 60,
         "target_words": sec["words"],
         "messages": [
-            {"role": "system", "content": SYSTEM + f" This writeup is about {plan['title']}: {plan['about']}.\n\n" + VOICE},
+            {"role": "system", "content": plan.get("system", SYSTEM) + f" This writeup is about {plan['title']}: {plan['about']}." + ("\n\n" + VOICE if plan.get("voice", True) else "")},
             {"role": "user", "content": task},
         ],
     }
