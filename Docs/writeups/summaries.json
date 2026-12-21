@@ -14,5 +14,6 @@
   "umbra": "Umbra is an idea for the layer underneath AI agents. It's a memory that keeps tools and data in one addressable place, so the model only sees the slices it needs at each step. So far it's a design and a landing page.",
   "eel-website": "This is the website of UNC Chapel Hill's Experimental Engineering Lab, a 3D single-page site with a membership application built in. Every push to GitHub builds a Docker image and deploys it to UNC's OpenShift cloud.",
   "aperture": "This is a Carolina Data Challenge 2025 project. We were looking for construction activity in satellite images, then combining it with other economic data to rank places to invest in real estate. We placed third in the graduate student track.",
-  "bragg-peak": "Bragg Peak simulates where a proton beam drops most of its energy, then trains a machine-learning model to predict the dose more quickly than a full simulation."
+  "bragg-peak": "Bragg Peak simulates where a proton beam drops most of its energy, then trains a machine-learning model to predict the dose more quickly than a full simulation.",
+  "ai-safety": "In December 2026 I took BlueDot Impact's Technical AI Safety course. Six units in six days. Every day had readings, written exercises and a group discussion. I came out with one research question. Can small models keep teaching bigger ones what people want, along a chain of models from 0.6B to 14B?"
 }

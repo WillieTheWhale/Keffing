@@ -35,6 +35,19 @@ export const experience: Project[] = [
     },
   },
   {
+    // The Experience section's "AI Safety" strip (Carolina AI Alignment) links here;
+    // the page is content/writeups/ai-safety.md, a reflection on BlueDot's course.
+    id: "ai-safety",
+    title: "AI Safety",
+    description: "In December 2026 I took BlueDot Impact's Technical AI Safety course. Six units in six days. Every day had readings, written exercises and a group discussion. I came out with one research question. Can small models keep teaching bigger ones what people want, along a chain of models from 0.6B to 14B?",
+    tags: ["Alignment", "Evaluations", "Interpretability", "AI Control", "Weak-to-Strong"],
+    sceneHints: {
+      burstDirection: 120,
+      accentDensity: 0.2,
+      skyFragmentCount: 3,
+    },
+  },
+  {
     id: "duke",
     title: "Duke University, Dept. of Anesthesiology",
     description:

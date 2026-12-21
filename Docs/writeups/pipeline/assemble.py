@@ -52,6 +52,8 @@ def main(pid):
     tpl = open(os.path.join(ROOT, "templates", f"{pid}.md")).read()
     filled = {}
     for key, p in picks.items():
+        if key.startswith("_"):  # notes such as "_rejects", not a section
+            continue
         text = texts[(p["from"], p["k"])]
         if p.get("first_paragraph") or "paragraph" in p:
             # Captions: Cadence often adds a paragraph re-introducing the project. Keep only one.

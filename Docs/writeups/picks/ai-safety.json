@@ -1,0 +1,30 @@
+{
+  "summary": {"from": "ai-safety.summary", "k": 2, "edits": [
+    ["Every evening there was reading, written exercises and a group discussion.", "Every day had readings, written exercises and a group discussion.", "only the discussion was in the evening; readings and exercises were through the day (fact sheet: the course)"]
+  ]},
+  "hook": {"from": "ai-safety.hook", "k": 2, "edits": [
+    ["December 14-19, 2026", "December 14–19, 2026", "en dash only"],
+    ["The project is called UNC Qwen.", "The project is called [UNC Qwen](/work/unc-qwen).", "link only"]
+  ]},
+  "cap-cert": {"from": "ai-safety.cap-cert", "k": 2, "first_paragraph": true},
+  "grown": {"from": "ai-safety.grown", "k": 0, "edits": [
+    ["OpenAI's o3 told METR whether its plan to cheat matched what the user wanted, and said no 10 out of 10 times.", "When METR asked OpenAI's o3 whether its plan to cheat matched what the user wanted, it said no 10 out of 10 times.", "garbled: METR asked, o3 answered (fact sheet: METR 2025)"]
+  ]},
+  "shutdown": {"from": "ai-safety.shutdown", "k": 0},
+  "layers": {"from": "ai-safety.layers", "k": 2},
+  "question": {"from": "ai-safety.question", "k": 1, "edits": [
+    ["chain?'.", "chain?'", "punctuation only"]
+  ]},
+  "next": {"from": "ai-safety.next", "k": 1},
+  "_rejects": {
+    "summary": "k0 copies the notes and pastes the voice sample (houseplants); k1 says the course was 'taught in person' (it was online); k3 invents 'Here's how it's going' and 'I wanted to know what AI safety research is like'",
+    "hook": "k0/k1 copy the notes nearly word for word; k3 opens 'This is the result of my interest', re-introducing the page",
+    "cap-cert": "all four add an invented second paragraph ('It was great', 'My friends are busy', 'I'm not sure if I want to do more AI safety', 'interested ... for about a year'); k1 first paragraph invents 'about a year'; k3 'the course I wrote about above'. First paragraph of k2 kept.",
+    "grown": "k1 invents 'got me thinking about what we could see if the model was cheating'; k2 fine but opens on the conclusion; k3 flips the chess story ('edited the game's files so it was losing')",
+    "shutdown": "k1-k3 equivalent; k0 reads best",
+    "layers": "k0 'Control doesn't need to know' (garbled), 'take away'; k1 prints a heading 'Unit 5: Defences (again)'; k3 drops which unit",
+    "question": "k0 re-introduces the course and the writeup; k2 'OpenAI trained a small model to teach a big one' (it used a small model as the supervisor); k3 'lose track of what they want' changes the argument",
+    "next": "k0 drops 'plain' from 'plain labels fade first', which reverses the guess; k2/k3 end on a fragment",
+    "length": "every section ran 30-60% over target; total about 840 words, under the 1,000 ceiling, so kept rather than regenerated"
+  }
+}

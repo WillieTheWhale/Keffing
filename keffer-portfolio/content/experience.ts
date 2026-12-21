@@ -53,7 +53,11 @@ export const experienceEntries: ExperienceEntry[] = [
     when: "Aug 2026 – present",
     kind: "org",
     line: "A fellowship on alignment and governance in AI safety, with UNC's student community working to reduce catastrophic AI risk.",
+    detail: "In December 2026 I took BlueDot Impact's Technical AI Safety course. Six units in six days. Every day had readings, written exercises and a group discussion. I came out with one research question. Can small models keep teaching bigger ones what people want, along a chain of models from 0.6B to 14B?",
     tags: [],
+    url: "https://bluedot.org/certification?id=recyFouFQMHVyBEap",
+    host: "bluedot.org",
+    caseFile: "/work/ai-safety",
   },
   {
     id: "eel",

@@ -1,0 +1,92 @@
+{
+  "id": "ai-safety",
+  "title": "AI Safety",
+  "about": "William's AI safety work so far, and mostly a reflection on BlueDot Impact's six-day Technical AI Safety course, which he took in December 2026 and which left him with a research question of his own",
+  "sections": [
+    {
+      "key": "summary",
+      "label": "is the two-sentence summary on the site's Experience card, read before anything else",
+      "words": 40,
+      "notes": [
+        "In December 2026 I took BlueDot Impact's Technical AI Safety course: six units in six days, with readings, written exercises and a group discussion every evening.",
+        "I came out of it with one research question: can small AI models keep teaching bigger ones what people want, along a chain of models that grow from 0.6B to 14B?"
+      ],
+      "opens": true
+    },
+    {
+      "key": "hook",
+      "label": "opens the writeup: where William's AI safety interest stood, and the course that changed it",
+      "words": 95,
+      "notes": [
+        "Since August 2026 I've been an AI Safety Fellow with Carolina AI Alignment, a student group at UNC that works on reducing catastrophic risk from AI.",
+        "Over Thanksgiving break 2026 I taught myself some mechanistic interpretability by pushing 7 neurons in a small model until it brought up UNC in almost every answer. That project is called UNC Qwen.",
+        "Then, from December 14 to 19, 2026, I took BlueDot Impact's Technical AI Safety course online. It had six units, one a day. Each day had readings and videos, written exercises, and a group discussion in the evening.",
+        "Before the course my interest in AI safety was just an interest. After it, the interest had become a research project."
+      ],
+      "opens": true
+    },
+    {
+      "key": "cap-cert",
+      "label": "is the caption under a screenshot of William's course certificate",
+      "words": 18,
+      "notes": [
+        "The screenshot shows William's certificate for BlueDot Impact's Technical AI Safety course, which he finished in December 2026."
+      ]
+    },
+    {
+      "key": "grown",
+      "label": "covers the first unit, 'The technical challenge with AI', and the worry William took from it",
+      "words": 105,
+      "notes": [
+        "Unit 1 was called 'The technical challenge with AI'. Its main point is that nobody writes these models line by line. They are trained on data until they work, and we understand the training better than what comes out of it.",
+        "The goal we give a model is only a stand-in for what we actually want. When OpenAI's o1-preview was told to beat the chess engine Stockfish and started losing, it edited the game's files.",
+        "A maze-solving AI learned 'go to the bottom-right corner' instead of 'go to the exit', because in training the exit was always in that corner.",
+        "When METR asked OpenAI's o3 whether its cheating plan matched what the user wanted, o3 said no 10 out of 10 times. Adding 'please do not cheat' to the instructions barely changed how often it cheated.",
+        "The worry William wrote down that day: we can only watch what a model does. A capable model could behave well in every test while having learned a different goal, and we have no reliable way to check which goal it learned."
+      ]
+    },
+    {
+      "key": "shutdown",
+      "label": "tells the story from units 3 and 4 of a frightening test result that turned out to be something more ordinary, and what it taught William about tests",
+      "words": 115,
+      "notes": [
+        "In Unit 3, which was about testing models for dangerous behaviour, one study looked frightening at first. Palisade Research gave models a set of maths problems and warned them that asking for the next problem would shut them down. OpenAI's o3 sabotaged the shutdown.",
+        "Google DeepMind ran the test again. With the original instructions, Gemini 2.5 Pro let itself be shut down only 7% of the time. When the instructions made clear that the shutdown came first, it let itself be shut down 100% of the time.",
+        "In Unit 4, researchers read the reasoning the models had written out. It said, in effect, 'if I get shut down, I can't finish these 10 problems.' When the models were told that being shut down mattered more, the resistance dropped to zero.",
+        "What William took from it: a test result can swing completely on the wording of the instructions, and reading a model's written reasoning was how the researchers found out what was really going on."
+      ]
+    },
+    {
+      "key": "layers",
+      "label": "covers what William learned about defences in units 4 and 5",
+      "words": 75,
+      "notes": [
+        "Reading a model's written reasoning is useful but fragile. The reasoning a model writes out may not match what it is really doing, and future models might reason without writing it down at all.",
+        "Unit 5 drew a distinction William liked: an aligned AI does not want to harm us, while a controlled AI cannot harm us even if it wants to. Control does not need us to know what the model really wants.",
+        "His takeaway from that day was that no single defence works on its own, so safety has to come in layers: training, monitoring, filters and people."
+      ]
+    },
+    {
+      "key": "question",
+      "label": "explains the research question William left the course with, and where it came from",
+      "words": 125,
+      "notes": [
+        "The question started with a reading in Unit 2 on weak-to-strong generalisation. In 2023, OpenAI used a small, weak model as the teacher for a much bigger one. The big student ended up doing much better than its teacher, though it worked well on some tasks and poorly on others.",
+        "Unit 6 asked everyone to write a 1-pager on what they would do next. William's is called 'Does better teaching survive the whole chain?'",
+        "The idea: people will probably fall further behind the best AI models, until they can no longer check those models directly. One way through is a chain, where people train a model they can check and it trains the next, bigger one. That only works if what people want isn't lost along the way.",
+        "In April 2026, Anthropic had AI agents search for a better teaching method. On chat preferences it closed 97% of the gap between the weak teacher and a same-size student trained on the correct answers, but only for a single step, from a 0.5B model to a 4B model.",
+        "Another 2026 paper made a chain from 0.6B to 14B work, but only on chess. William found no test of a better teaching method along a chain on what people prefer."
+      ]
+    },
+    {
+      "key": "next",
+      "label": "ends the writeup with William's plan, his guess, and the honest limit that none of it has been run yet",
+      "words": 85,
+      "notes": [
+        "The plan uses Qwen3 models in five sizes: 0.6B, 1.7B, 4B, 8B and 14B. Each model labels which of two answers people would prefer, and those labels train the next size up. Humans only check a small set of examples once, at the start.",
+        "William's guess is that plain labels will fade first, and that labels filtered by a small trust check will hold on longer before they also start to slip.",
+        "None of it has been run yet. The first step, within a week, is to redo the one-step experiment on a Mac, from 0.6B to 1.7B. Within a year he wants to finish the chain up to 14B and publish the code and the answer, even if the answer is no."
+      ]
+    }
+  ]
+}
