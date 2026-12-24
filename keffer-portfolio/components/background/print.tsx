@@ -142,7 +142,7 @@ export const AsciiField = memo(function AsciiField({ lines, opacity = 0.5, cell 
     let cancelled = false;
     const draw = () => {
       if (cancelled) return;
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const dpr = Math.min(3, window.devicePixelRatio || 1);
       const [cw, chh] = cell;
       const cols = Math.max(...lines.map((l) => l.length));
       c.width = Math.round(cols * cw * dpr);

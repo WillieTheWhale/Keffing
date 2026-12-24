@@ -6,6 +6,7 @@ import { springs } from "@/lib/tokens";
 import { useViewport } from "@/hooks/useViewport";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { withBase } from "@/lib/basePath";
+import { prepare } from "@/components/background/prepare";
 
 // The ALLOY background in its document arrangement: the document is centred,
 // so the chrome and print sit in both margins (pieces.ts, layout2d.tsx).
@@ -13,6 +14,7 @@ const Background = dynamic(
   () => import("@/components/background/Background"),
   { ssr: false, loading: () => null }
 );
+prepare("inner");
 
 interface DocumentPageProps {
   /** Paths to page images in /public (e.g. ["/docs/resume-1.png"]) */

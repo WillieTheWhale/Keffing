@@ -20,7 +20,7 @@ const SectionNav = memo(function SectionNav() {
   const activeIdx = sectionOrder[activeSection] ?? -1;
 
   return (
-    <nav className="section-rail fixed z-[25]" aria-label="Section navigation">
+    <nav className={`section-rail${activeIdx < 0 ? "" : " tuned"} fixed z-[25]`} aria-label="Section navigation">
       {sectionList.map((section, i) => {
         const on = i === activeIdx;
         return (

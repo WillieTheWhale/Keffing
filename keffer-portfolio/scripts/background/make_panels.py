@@ -10,6 +10,8 @@ as a printed sheet, not a screen image.
   python3 scripts/background/make_panels.py
 """
 import os
+import struct
+import zlib
 import numpy as np
 from PIL import Image, ImageFilter
 
@@ -100,5 +102,19 @@ a = a - fib * 0.25
 # map to a multiply tile: mostly white, darker specks
 tile = 1.0 - np.clip((0.5 - a) * 0.22, 0, 0.12) - np.clip((a - 0.5) * 0.0, 0, 1)
 tile = np.clip(tile, 0, 1)
-Image.fromarray((tile * 255 + 0.5).astype(np.uint8), "L").save(os.path.join(OUT, "paper-grain.png"), optimize=True)
+
+
+def save_grey(a, path):
+    """A greyscale PNG without row filters and with plain Huffman coding: noise in
+    a few levels packs a third smaller that way. (A WebP is no smaller and always
+    RGB, and Safari rounds an enlarged RGB picture a little differently.)"""
+    h, w = a.shape
+    z = zlib.compressobj(9, zlib.DEFLATED, 15, 9, zlib.Z_HUFFMAN_ONLY)
+    data = z.compress(b"".join(b"\0" + row.tobytes() for row in a)) + z.flush()
+    chunk = lambda kind, body: struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
+    with open(path, "wb") as f:
+        f.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 0, 0, 0, 0)) + chunk(b"IDAT", data) + chunk(b"IEND", b""))
+
+
+save_grey((tile * 255 + 0.5).astype(np.uint8), os.path.join(OUT, "paper-grain.png"))
 print("paper-grain", os.path.getsize(os.path.join(OUT, "paper-grain.png")) // 1024, "KB")

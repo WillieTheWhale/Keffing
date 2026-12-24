@@ -128,7 +128,7 @@ def finish(P, tooth, gain, haze, haze_sigma=16):
 
 def save(D, name):
     im = Image.fromarray((D * 255 + 0.5).astype(np.uint8), "L")
-    im.save(os.path.join(OUT, name), optimize=True)
+    im.convert("RGB").save(os.path.join(OUT, name), lossless=True, quality=100, method=6)
     print("wrote", name, im.size)
 
 
@@ -227,7 +227,7 @@ def nucleus_smudge():
     D = finish(P.field(), tooth, gain=1.75, haze=0.36, haze_sigma=22)
     D = np.minimum(D, 0.9)
     D *= edge_fade(H, W, 40)
-    save(D, "graphite-nucleus.png")
+    save(D, "graphite-nucleus.webp")
 
 
 def contact_smudge():
@@ -262,7 +262,7 @@ def contact_smudge():
     P.stroke(ellipse(rng, (520, 170), 26, 24, 0.2), 0, 1.0, taper=0.05)
     D = finish(P.field(), tooth, gain=1.1, haze=0.14)
     D *= edge_fade(H, W, 30)
-    save(D, "graphite-contact.png")
+    save(D, "graphite-contact.webp")
 
 
 def mask_at(mask, p):

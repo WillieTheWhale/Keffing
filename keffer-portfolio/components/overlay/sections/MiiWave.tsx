@@ -6,6 +6,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { useStore } from "@/lib/store";
 import { MiiMotion, type MiiPose } from "@/lib/mii-motion";
 import { withBase } from "@/lib/basePath";
+import { alloyBus } from "@/components/background/bus";
 
 export default function MiiWave() {
   const hostRef = useRef<HTMLButtonElement>(null);
@@ -53,6 +54,7 @@ export default function MiiWave() {
 
     const selectPose = (next: MiiPose) => { if (loaded) motion?.select(next); };
 
+    const ratio = () => Math.min(window.devicePixelRatio || 1, Math.max(2, alloyBus.sharp));
     const render = () => {
       if (!renderer || !motion || !body || !head || !headBone) return;
       const { pose, weights } = motion;
@@ -71,6 +73,7 @@ export default function MiiWave() {
       const transition = motion.blending ? "blending-bones" : "playing";
       if (host.dataset.animation !== pose) host.dataset.animation = pose;
       if (host.dataset.transition !== transition) host.dataset.transition = transition;
+      if (renderer.getPixelRatio() !== ratio()) renderer.setPixelRatio(ratio()); // (the background's can change)
       renderer.render(scene, camera);
     };
     const stop = () => { cancelAnimationFrame(raf); raf = 0; lastTime = 0; };
@@ -89,7 +92,7 @@ export default function MiiWave() {
     };
     const resize = () => {
       if (!renderer) return;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(ratio());
       renderer.setSize(host.clientWidth, host.clientHeight, false);
       camera.aspect = host.clientWidth / host.clientHeight;
       camera.updateProjectionMatrix();
@@ -216,7 +219,9 @@ export default function MiiWave() {
         material.dispose();
       }
       for (const texture of textures) texture.dispose();
-      renderer?.dispose();
+      if (!renderer) return;
+      renderer.dispose();
+      renderer.domElement.width = renderer.domElement.height = 1; // (its memory, now rather than some time later)
     }
     return () => {
       disposed = true;

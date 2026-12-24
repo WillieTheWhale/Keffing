@@ -118,17 +118,30 @@ export function scrollKeyframes(name: string, c: ScrollCurve, vh: number, rangeP
   return out + "}";
 }
 
-/** A <style> element in <head> for generated keyframes; `set("")` empties it. */
-export function styleSheet(): { set: (css: string) => void; remove: () => void } {
+/** Stands for the prefix of the keyframes' names in the CSS given to a sheet. */
+export const TAG = "\u00a7";
+let seq = 0;
+
+/**
+ * A <style> element in <head> for generated keyframes; `set("")` empties it.
+ * It returns the prefix put in for TAG: a fresh one, so everything starts on
+ * the new keyframes, unless they are the ones already there. (The layout is
+ * measured again and again while a page loads, mostly to the same result, and
+ * starting a hundred animations over is a hitch on a slow phone.)
+ */
+export function styleSheet(base: string): { set: (css: string) => string; remove: () => void } {
   const el = document.createElement("style");
   document.head.appendChild(el);
-  let last = "";
+  let last = "", tag = "";
   return {
-    set: (css) => { if (css !== last) el.textContent = last = css; },
+    set: (css) => {
+      if (css !== last) {
+        last = css;
+        tag = `${base}${++seq}`;
+        el.textContent = css.replaceAll(TAG, tag);
+      }
+      return tag;
+    },
     remove: () => el.remove(),
   };
 }
-
-let seq = 0;
-/** A fresh prefix for generated keyframe names. */
-export const scrollTag = (base: string) => `${base}${++seq}`;

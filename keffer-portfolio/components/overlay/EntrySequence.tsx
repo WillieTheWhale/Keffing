@@ -12,15 +12,14 @@
 // the finished tube, still, and one crossfade.
 
 import { useEffect, useRef, useState } from "react";
-import { withBase } from "@/lib/basePath";
 import { useStore } from "@/lib/store";
 import { PAPER } from "@/components/background/paper";
+import { GRAIN as GRAIN_SRC } from "@/components/background/assets";
 import { alloyBus } from "@/components/background/bus";
 import { buildCable, drawCable, headAt, traceCentre, type Cable } from "./entryCable";
 import s from "./EntrySequence.module.css";
 
 const SESSION_KEY = "sn-entry-done";
-const GRAIN_SRC = withBase("/assets/background/paper-grain.png");
 const GRAIN = `url(${GRAIN_SRC})`;
 const DRAW = 1500; // the pen, from off-screen through the loop to the hold
 const MIN = 1900; // the page is never uncovered before this
@@ -206,6 +205,7 @@ export default function EntrySequence() {
     }
 
     const t0 = performance.now();
+    alloyBus.uncoverAt = t0 + MIN;
     sceneReady(3600).then(() => { ready = true; });
 
     const startExit = (dur: number) => {

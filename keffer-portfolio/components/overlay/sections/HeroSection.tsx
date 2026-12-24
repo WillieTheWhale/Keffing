@@ -1,9 +1,53 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { animate, motion, useInView } from "framer-motion";
+import { CHROMIUM } from "@/lib/steps";
 import { springs } from "@/lib/tokens";
 import { useStore } from "@/lib/store";
 import KineticName from "./KineticName";
+
+/**
+ * The line under "scroll": it grows from its middle and shrinks back, over and
+ * over, while it's in view. It's a box scaled from here; but in Chrome that
+ * would put all the page's layers together again on every frame, so there it's
+ * a shape in an SVG that changes height, which paints the very same pixels.
+ * (Safari puts such a shape half a px higher. And an animation the browser runs
+ * would give the line a layer of its own, a fraction of a pixel off on screens
+ * with 1.25 or 2.6 pixels to a px.)
+ */
+function CueLine() {
+  const box = useRef<HTMLDivElement>(null);
+  const line = useRef<SVGRectElement>(null);
+  const inView = useInView(box);
+  useEffect(() => {
+    const b = box.current, l = line.current;
+    if (!inView || !b || !l) return;
+    if (!CHROMIUM) b.style.backgroundColor = CUE;
+    const run = animate(0, [0, 1, 0], {
+      duration: 2,
+      repeat: Infinity,
+      ease: "easeInOut",
+      onUpdate: (long) => {
+        if (CHROMIUM) {
+          l.setAttribute("y", `${50 - long * 50}%`);
+          l.setAttribute("height", `${long * 100}%`);
+        } else {
+          b.style.transform = `scaleY(${long})`;
+        }
+      },
+    });
+    return () => run.stop();
+  }, [inView]);
+  return (
+    <div ref={box} className="relative w-px h-8">
+      <svg className="absolute inset-0 block overflow-visible" width="100%" height="100%" aria-hidden="true">
+        <rect ref={line} width="1" height="0" fill={CUE} />
+      </svg>
+    </div>
+  );
+}
+const CUE = "rgba(0,0,0,0.45)";
 
 export default function HeroSection() {
   // Hero detonates only after the entry sequence clears (W3)
@@ -53,12 +97,7 @@ export default function HeroSection() {
           transition={{ duration: 3, repeat: Infinity, delay: 2 }}
         >
           <span className="hero-caption">scroll</span>
-          <motion.div
-            className="w-px h-8"
-            style={{ backgroundColor: "rgba(0,0,0,0.45)" }}
-            animate={{ scaleY: [0, 1, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          />
+          <CueLine />
         </motion.div>
       </div>
     </section>

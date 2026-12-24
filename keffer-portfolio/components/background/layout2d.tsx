@@ -21,15 +21,17 @@ import type { PageFrame, PageKind, SectionId } from "./pieces";
 import { AsciiField, CropMarks, Crease, RingStar, Schematic, TitleBlock } from "./print";
 import { formulas, type FormulaId } from "@/content/formulas";
 import { ASCII_SKY } from "./asciiSky";
-import { withBase } from "@/lib/basePath";
+import { GRAIN as GRAIN_SRC, PANELS } from "./assets";
+import { useLit } from "./bus";
+import { useTurn } from "./prepare";
 import { PAPER } from "./paper";
-import { cssNum, FADED, scrollKeyframes, scrollTag, styleSheet, viewportHeight } from "@/lib/scrollTimeline";
+import { cssNum, FADED, scrollKeyframes, styleSheet, TAG, viewportHeight } from "@/lib/scrollTimeline";
+import { mover, poser } from "@/lib/steps";
 
 const BLUE = "#7d9fdb";
 const BLUE_2 = "#8eacdf";
 const INK = "#1b1d22";
-const P = withBase("/assets/background/panels/");
-const GRAIN = `url(${withBase("/assets/background/paper-grain.png")})`;
+const GRAIN = `url(${GRAIN_SRC})`;
 
 type Layer = "under" | "over";
 
@@ -71,12 +73,20 @@ const monoStyle: CSSProperties = {
   letterSpacing: "0.02em",
 };
 
-function Panel({ src, shadow = true, grain = true }: { src: string; shadow?: boolean; grain?: boolean }) {
+/** Paper grain, over all of what it's in. */
+function Grain({ opacity }: { opacity: number }) {
+  const turn = useTurn();
+  return <div style={{ position: "absolute", inset: 0, backgroundImage: turn ? GRAIN : undefined, backgroundSize: "256px 256px", mixBlendMode: "multiply", opacity }} />;
+}
+
+/** A mounted sky. `later`: it's below the first screen, so its picture waits until that is complete. */
+function Panel({ src, later = false, shadow = true, grain = true }: { src: string; later?: boolean; shadow?: boolean; grain?: boolean }) {
+  const lit = useLit(), turn = useTurn();
   return (
     <div style={{ position: "absolute", inset: 0, boxShadow: shadow ? "0 1px 0 rgba(0,0,0,0.05), 6px 10px 22px -10px rgba(20,24,40,0.28)" : undefined }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={P + src} alt="" decoding="async" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-      {grain && <div style={{ position: "absolute", inset: 0, backgroundImage: GRAIN, backgroundSize: "256px 256px", mixBlendMode: "multiply", opacity: 0.6 }} />}
+      <img src={(later ? lit : turn) ? PANELS + src : undefined} alt="" decoding="async" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+      {grain && <Grain opacity={0.6} />}
     </div>
   );
 }
@@ -87,7 +97,7 @@ function Block({ color = BLUE, to, grain = true }: { color?: string; to?: string
       position: "absolute", inset: 0,
       background: to ? `linear-gradient(180deg, ${color}, ${to})` : color,
     }}>
-      {grain && <div style={{ position: "absolute", inset: 0, backgroundImage: GRAIN, backgroundSize: "256px 256px", mixBlendMode: "multiply", opacity: 0.9 }} />}
+      {grain && <Grain opacity={0.9} />}
     </div>
   );
 }
@@ -191,13 +201,13 @@ const HOME_ITEMS: Item[] = [
   { layer: "under", sec: "hero", t: 0, x: 45.5, y: 74, w: 14, pf: 0.62, m: null, node: <Typed formula="reinforce" accent /> },
 
   // ══ ABOUT — first silence ═════════════════════════════════
-  { layer: "under", sec: "about", t: 0.5, x: 3.2, y: 72, w: 8.5, h: 11, pf: 0.55, m: { x: 5, y: 74, w: 22, h: 9 }, node: <Panel src="about-chip.webp" /> },
+  { layer: "under", sec: "about", t: 0.5, x: 3.2, y: 72, w: 8.5, h: 11, pf: 0.55, m: { x: 5, y: 74, w: 22, h: 9 }, node: <Panel later src="about-chip.webp" /> },
   { layer: "over", sec: "about", t: 0.5, x: 3.2, y: 84.2, w: 12, pf: 0.55, m: { x: 5, y: 84, w: 60 }, node: <Caption lines={[`${HEX_B} — overcast, 09:40`]} size={8} /> },
   { layer: "under", sec: "about", t: 0.5, x: 1.6, y: 18, w: 0.1, h: 48, pf: 0.55, m: null, node: <div style={{ position: "absolute", inset: 0, background: INK, opacity: 0.35 }} /> },
   { layer: "over", sec: "about", t: 0.5, x: 10.4, y: 69.6, w: 2.4, sq: true, pf: 0.55, win: [-0.35, 0.5], m: { x: 24, y: 72, w: 6 }, node: <RingStar /> },
 
   // ══ WORK ══════════════════════════════════════════════════
-  { layer: "under", sec: "work", t: 0.5, x: 60, y: 2.5, w: 36.5, h: 20, pf: 0.5, m: { x: 30, y: 3, w: 66, h: 14 }, node: <Panel src="work-navy.webp" /> },
+  { layer: "under", sec: "work", t: 0.5, x: 60, y: 2.5, w: 36.5, h: 20, pf: 0.5, m: { x: 30, y: 3, w: 66, h: 14 }, node: <Panel later src="work-navy.webp" /> },
   { layer: "over", sec: "work", t: 0.5, x: 59, y: 1.2, w: 36.5, h: 20, pf: 0.5, m: { x: 28, y: 2, w: 66, h: 14 }, node: <Frame color="rgba(27,29,34,0.38)" /> },
   { layer: "over", sec: "work", t: 0.5, x: 60, y: 2.5, w: 36.5, h: 20, pf: 0.5, m: null, node: <CropMarks off={8} len={12} /> },
   { layer: "over", sec: "work", t: 0.5, x: 60, y: 23.5, w: 20, pf: 0.5, m: { x: 30, y: 18, w: 66 }, node: <Caption lines={["FIG. 03 — ALTOCUMULUS, NAVY GRADE", `${HEX_C} / 0.55`]} size={8} /> },
@@ -207,7 +217,7 @@ const HOME_ITEMS: Item[] = [
   { layer: "under", sec: "work", t: 0.5, x: 88.5, y: 79, w: 7.5, sq: true, pf: 0.55, m: { x: 80, y: 84, w: 16 }, node: <Block color={BLUE} to={BLUE_2} /> },
 
   // ══ STUFF ═════════════════════════════════════════════════
-  { layer: "under", sec: "stuff", t: 0.5, x: 63, y: 7, w: 21, h: 21, pf: 0.5, m: { x: 56, y: 6, w: 40, h: 16 }, node: <Panel src="stuff-mono.webp" /> },
+  { layer: "under", sec: "stuff", t: 0.5, x: 63, y: 7, w: 21, h: 21, pf: 0.5, m: { x: 56, y: 6, w: 40, h: 16 }, node: <Panel later src="stuff-mono.webp" /> },
   { layer: "over", sec: "stuff", t: 0.5, x: 62.2, y: 8.2, w: 21, h: 21, pf: 0.5, m: { x: 54, y: 7, w: 40, h: 16 }, node: <Frame color="rgba(27,29,34,0.38)" /> },
   { layer: "under", sec: "stuff", t: 0.5, x: 63, y: 7, w: 21, h: 21, pf: 0.5, m: null, node: <div style={{ position: "absolute", inset: 0, opacity: 0.42, mixBlendMode: "multiply", overflow: "hidden" }}><Schematic seed={23} w={336} h={210} title="SIGNAL / NOISE — SHEET 5 OF 7" /></div> },
   { layer: "under", sec: "stuff", t: 0.5, x: 85.5, y: 11, w: 5.5, h: 30, pf: 0.52, m: { x: 88, y: 10, w: 7, h: 22 }, node: <Block color={BLUE} to={BLUE_2} /> },
@@ -219,17 +229,17 @@ const HOME_ITEMS: Item[] = [
   { layer: "over", sec: "stuff", t: 0.5, x: 66, y: 91, w: 17, pf: 0.55, m: null, node: <Caption lines={["SL3-121-2371 — STRATOCUMULUS EDDIES, TYPED"]} size={7.5} /> },
 
   // ══ EXPERIENCE — long, quiet margins ══════════════════════
-  { layer: "under", sec: "experience", t: 0.2, x: 90.5, y: 8, w: 6.5, h: 68, pf: 0.5, m: { x: 86, y: 8, w: 11, h: 50 }, node: <Panel src="exp-contrail.webp" /> },
+  { layer: "under", sec: "experience", t: 0.2, x: 90.5, y: 8, w: 6.5, h: 68, pf: 0.5, m: { x: 86, y: 8, w: 11, h: 50 }, node: <Panel later src="exp-contrail.webp" /> },
   { layer: "over", sec: "experience", t: 0.2, x: 89.6, y: 9.4, w: 6.5, h: 68, pf: 0.5, m: { x: 84.5, y: 9, w: 11, h: 50 }, node: <Frame color="rgba(27,29,34,0.38)" /> },
   { layer: "over", sec: "experience", t: 0.2, x: 90.5, y: 77.5, w: 8, pf: 0.5, m: null, node: <Caption lines={["CONTRAIL", HEX_A]} size={7.5} /> },
-  { layer: "under", sec: "experience", t: 0.55, x: 2.2, y: 14, w: 5.5, h: 58, pf: 0.5, m: { x: 3, y: 14, w: 10, h: 44 }, node: <Panel src="exp-mono.webp" /> },
+  { layer: "under", sec: "experience", t: 0.55, x: 2.2, y: 14, w: 5.5, h: 58, pf: 0.5, m: { x: 3, y: 14, w: 10, h: 44 }, node: <Panel later src="exp-mono.webp" /> },
   { layer: "under", sec: "experience", t: 0.55, x: 8.4, y: 14, w: 1.1, h: 40, pf: 0.52, m: { x: 14, y: 14, w: 2, h: 30 }, node: <Block color={BLUE} /> },
   { layer: "under", sec: "experience", t: 0.55, x: 96.2, y: 30, w: 4, h: 50, pf: 0.52, m: null, node: <Hex items={[[0, "0x0f", 11], [10, "0x38", 11], [20, "0x72", 11], [30, "0x2f", 11]]} /> },
   { layer: "under", sec: "experience", t: 0.86, x: 2.5, y: 70, w: 26, h: 25, pf: 0.55, m: { x: 4, y: 76, w: 60, h: 20 }, node: <div style={{ position: "absolute", inset: 0, opacity: 0.32 }}><Schematic seed={17} w={416} h={250} title="SIGNAL / NOISE — SHEET 3 OF 4" /></div> },
   { layer: "over", sec: "experience", t: 0.86, x: 27.2, y: 67.4, w: 2.6, sq: true, pf: 0.55, m: null, node: <RingStar /> },
 
   // ══ CONTACT — the second mass ═════════════════════════════
-  { layer: "under", sec: "contact", t: 0.5, x: 63, y: 4, w: 33, h: 40, pf: 0.5, win: [-0.75, 99], m: { x: 40, y: 3, w: 56, h: 22 }, node: <Panel src="contact-cumulus.webp" /> },
+  { layer: "under", sec: "contact", t: 0.5, x: 63, y: 4, w: 33, h: 40, pf: 0.5, win: [-0.75, 99], m: { x: 40, y: 3, w: 56, h: 22 }, node: <Panel later src="contact-cumulus.webp" /> },
   { layer: "over", sec: "contact", t: 0.5, x: 62, y: 2.6, w: 33, h: 40, pf: 0.5, win: [-0.75, 99], m: { x: 38.5, y: 2, w: 56, h: 22 }, node: <Frame color="rgba(27,29,34,0.42)" /> },
   { layer: "over", sec: "contact", t: 0.5, x: 63, y: 4, w: 33, h: 40, pf: 0.5, win: [-0.75, 99], m: { x: 40, y: 3, w: 56, h: 22 }, node: <CropMarks /> },
   { layer: "under", sec: "contact", t: 0.5, x: 0, y: 51, w: 100, h: 2.4, pf: 0.55, win: [-0.75, 99], m: null, node: <Crease /> },
@@ -390,15 +400,22 @@ const PrintLayersImpl = forwardRef<PrintHandle, { vclass: ViewClass; items?: Ite
     /** item geometry for the current view class */
     geo: (Geo | null)[];
     /** last values written to the DOM (skip unchanged writes) */
-    tf: string[]; layer: [string, string, string];
+    y: Float64Array; layer: [string, string, string];
     /** the items run on the compositor (setLayout's `scroll`) */
     cmp: boolean;
   }>({
     home: new Float64Array(ITEMS.length), homeS: new Float64Array(ITEMS.length), camScroll: (s) => s,
     hidden: new Uint8Array(ITEMS.length), op: new Float32Array(ITEMS.length).fill(-1), vc: vclass,
     blocked: new Uint8Array(ITEMS.length), geo: ITEMS.map((it) => geo(it, vclass)),
-    tf: ITEMS.map(() => ""), layer: ["", "", ""], cmp: false,
+    y: new Float64Array(ITEMS.length).fill(NaN), layer: ["", "", ""], cmp: false,
   });
+  const movers = useRef(new WeakMap<HTMLElement, (y: number | null) => void>());
+  const move = (el: HTMLElement, y: number | null) => {
+    let m = movers.current.get(el);
+    if (!m) movers.current.set(el, (m = mover(el)));
+    m(y);
+  };
+  const posers = useRef<ReturnType<typeof poser>[]>([]);
   // the compositor path's keyframes (made on first use)
   const sheet = useRef<ReturnType<typeof styleSheet> | null>(null);
   useEffect(() => () => { sheet.current?.remove(); sheet.current = null; }, []);
@@ -408,7 +425,7 @@ const PrintLayersImpl = forwardRef<PrintHandle, { vclass: ViewClass; items?: Ite
     st.geo = ITEMS.map((it) => geo(it, vclass));
     st.op.fill(-1);
     st.hidden.fill(0);
-    st.tf.fill("");
+    st.y.fill(NaN);
   }, [vclass, ITEMS]);
 
   useImperativeHandle(ref, () => ({
@@ -434,7 +451,7 @@ const PrintLayersImpl = forwardRef<PrintHandle, { vclass: ViewClass; items?: Ite
       });
       st.hidden.fill(0);
       st.op.fill(-1);
-      st.tf.fill("");
+      st.y.fill(NaN);
       st.cmp = !!scroll;
       if (!scroll) {
         if (sheet.current) {
@@ -446,13 +463,13 @@ const PrintLayersImpl = forwardRef<PrintHandle, { vclass: ViewClass; items?: Ite
       // Each item: its parallax (the camera curve × pf) and its fade window,
       // as exact keyframes over a fixed pixel range of the root scroller.
       const range = Math.ceil((layout.maxScrollVH + 1.5) * vh);
-      const tag = scrollTag("pl");
       const timeline = `animation-timeline:scroll(root block),scroll(root block);animation-range:0px ${range}px`;
       let css = "";
+      const live: number[] = [];
       ITEMS.forEach((it, i) => {
         const el = els.current[i];
         if (!el || !st.geo[i]) return;
-        el.style.transform = "";
+        move(el, null);
         el.style.opacity = "";
         if (st.blocked[i] === 1) {
           el.style.visibility = "hidden";
@@ -465,18 +482,24 @@ const PrintLayersImpl = forwardRef<PrintHandle, { vclass: ViewClass; items?: Ite
         const fades = [a0, a0 + FADE, a1, a1 + FADE];
         // overlapping windows: min() switches mid-piece, so sample it there
         for (let k = 1; a1 < a0 + FADE && k < 16; k++) fades.push(a1 + ((a0 + FADE - a1) * k) / 16);
-        const name = `${tag}-${i}`;
+        const name = `${TAG}-${i}`;
         css += scrollKeyframes(`${name}t`, { breaks: scroll.bends, f: (s) => -(camScroll(s) - home) * pf * vh, css: (v) => `transform:translate3d(0,${cssNum(v)}px,0)` }, vh, range);
         css += scrollKeyframes(`${name}o`, { breaks: fades, f: (s) => Math.min(sm((s - a0) / FADE), 1 - sm((s - a1) / FADE)), css: (v) => `opacity:${cssNum(Math.max(FADED, v))}` }, vh, range);
         css += `[data-pl="${name}"]{animation:${name}t linear both,${name}o linear both;${timeline}}`;
-        el.dataset.pl = name;
+        live.push(i);
       });
-      (sheet.current ??= styleSheet()).set(css);
+      const tag = (sheet.current ??= styleSheet("pl")).set(css);
+      for (const i of live) {
+        const el = els.current[i], name = `${tag}-${i}`;
+        if (el && el.dataset.pl !== name) el.dataset.pl = name;
+      }
     },
     update(s, dive, diveAt) {
       const st = state.current;
       const g = st.camScroll(s);
-      const vh = viewportHeight();
+      // (not asked for where nothing here needs it: on a phone the question
+      // makes the browser work out the whole page's styles on the spot)
+      const vw = st.cmp ? 1 : window.innerWidth, vh = st.cmp ? 1 : viewportHeight();
       for (let i = 0; i < ITEMS.length && !st.cmp; i++) {
         const el = els.current[i];
         if (!el) continue;
@@ -485,7 +508,7 @@ const PrintLayersImpl = forwardRef<PrintHandle, { vclass: ViewClass; items?: Ite
         if (!gm) continue;
         const dy = -(g - st.home[i]) * it.pf; // in vh
         const top = gm.y + dy * 100;
-        const hgt = it.sq ? (gm.w * window.innerWidth) / vh : gm.h ?? 10;
+        const hgt = it.sq ? (gm.w * vw) / vh : gm.h ?? 10;
         const w0 = wins[i][0], w1 = wins[i][1];
         const rel = s - st.homeS[i];
         const vis = Math.min(sm((rel - w0) / FADE), 1 - sm((rel - w1) / FADE));
@@ -495,8 +518,8 @@ const PrintLayersImpl = forwardRef<PrintHandle, { vclass: ViewClass; items?: Ite
           continue;
         }
         if (st.hidden[i] !== 2) { el.style.visibility = "visible"; st.hidden[i] = 2; }
-        const tf = `translate3d(0, ${(dy * vh).toFixed(1)}px, 0)`;
-        if (tf !== st.tf[i]) { el.style.transform = tf; st.tf[i] = tf; }
+        const y = +(dy * vh).toFixed(1);
+        if (y !== st.y[i]) { move(el, y); st.y[i] = y; }
         const o = Math.round(vis * 100) / 100;
         if (o !== st.op[i]) { el.style.opacity = String(o); st.op[i] = o; }
       }
@@ -505,16 +528,16 @@ const PrintLayersImpl = forwardRef<PrintHandle, { vclass: ViewClass; items?: Ite
       const e = Math.pow(Math.min(1, Math.max(0, dive / 0.5)), 1.4);
       const tf = e > 0 ? `scale(${(1 + e * 1.3).toFixed(4)})` : "";
       const op = (1 - Math.min(1, Math.max(0, (dive - 0.04) / 0.24))).toFixed(3);
-      const origin = `${(diveAt[0] * 100).toFixed(1)}% ${(diveAt[1] * 100).toFixed(1)}%`;
       const last = st.layer;
-      if (origin === last[0] && tf === last[1] && op === last[2]) return;
+      // (the origin moves with the scroll, but means nothing before there's a
+      // scale; and once the layers have burnt off, neither does anything else)
+      const origin = tf ? `${(diveAt[0] * 100).toFixed(1)}% ${(diveAt[1] * 100).toFixed(1)}%` : last[0];
+      if (op === last[2] && (op === "0.000" || (origin === last[0] && tf === last[1]))) return;
       last[0] = origin; last[1] = tf; last[2] = op;
-      for (const c of [under.current, over.current]) {
-        if (!c) continue;
-        c.style.transformOrigin = origin;
-        c.style.transform = tf;
-        c.style.opacity = op;
-      }
+      const pose = { transformOrigin: origin, transform: tf, opacity: op };
+      [under.current, over.current].forEach((c, i) => {
+        if (c) (posers.current[i] ??= poser(c))(pose, !!tf && op !== "0.000");
+      });
     },
   }), [ITEMS, wins]);
 
@@ -550,7 +573,7 @@ const PrintLayersImpl = forwardRef<PrintHandle, { vclass: ViewClass; items?: Ite
     <>
       {/* paper ground: never moves */}
       <div className="fixed inset-0" style={{ zIndex: 0, background: PAPER }}>
-        <div style={{ position: "absolute", inset: 0, backgroundImage: GRAIN, backgroundSize: "256px 256px", mixBlendMode: "multiply", opacity: 0.85 }} />
+        <Grain opacity={0.85} />
         <div style={{ position: "absolute", inset: 0, backgroundImage: "repeating-linear-gradient(90deg, rgba(20,24,40,0.018) 0 1px, transparent 1px 3px)", opacity: 0.8 }} />
       </div>
       <div ref={under} className="fixed inset-0 overflow-hidden" style={{ zIndex: 1 }}>{underNodes}</div>

@@ -5,12 +5,20 @@ import dynamic from "next/dynamic";
 import { motion, useInView } from "framer-motion";
 import { springs } from "@/lib/tokens";
 import SectionTitle from "@/components/shared/SectionTitle";
+import { useCalm, useLit } from "@/components/background/bus";
+import { withBase } from "@/lib/basePath";
 
-const MiiWave = dynamic(() => import("./MiiWave"), { ssr: false, loading: () => null });
+/** Holds the Mii's place until it's loaded: its still picture. */
+function MiiStill() {
+  const lit = useLit();
+  return <div className="mii-wave" style={{ backgroundImage: lit ? `url(${withBase("/assets/mii/neutral.webp")})` : undefined }} />;
+}
+const MiiWave = dynamic(() => import("./MiiWave"), { ssr: false, loading: () => <MiiStill /> });
 
 export default function AboutSection() {
   const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const calm = useCalm();
 
   return (
     <section
@@ -24,7 +32,7 @@ export default function AboutSection() {
         {/* The Mii stands to the left of the bio panel; both right-of-centre per §2.2 */}
         <div className="about-layout">
         <div className="about-mii">
-          <MiiWave />
+          {calm ? <MiiWave /> : <MiiStill />}
           <p id="mii-caption" className="mark-caption mt-1" style={{ textAlign: "center" }}>02/mii / click for a surprise</p>
         </div>
         <div className="min-w-0 max-w-[520px] content-panel">

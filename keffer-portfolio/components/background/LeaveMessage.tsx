@@ -7,14 +7,14 @@
 // contact Worker, which emails it on (lib/contact.ts).
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { withBase } from "@/lib/basePath";
 import { CONTACT_EMAIL, CONTACT_ENDPOINT } from "@/lib/contact";
 import { track } from "@/lib/analytics";
+import { GRAIN as GRAIN_SRC } from "./assets";
 import { PAPER } from "./paper";
 import { CropMarks } from "./print";
 import s from "./LeaveMessage.module.css";
 
-const GRAIN = `url(${withBase("/assets/background/paper-grain.png")})`;
+const GRAIN = `url(${GRAIN_SRC})`;
 const MAX_NAME = 80;
 const MAX_MESSAGE = 4000;
 

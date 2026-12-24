@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useStore } from "@/lib/store";
 import { mulberry32 } from "@/lib/generative";
-import { compositorScroll, cssNum, FADED, scrollKeyframes, scrollTag, styleSheet, viewportHeight } from "@/lib/scrollTimeline";
+import { compositorScroll, cssNum, FADED, scrollKeyframes, styleSheet, TAG, viewportHeight } from "@/lib/scrollTimeline";
 
 /**
  * Kinetic deconstructed hero lockup — SIGNAL/NOISE roadmap W5.
@@ -73,18 +73,17 @@ export default function KineticName() {
       // shear e = (scroll / 0.8vh)², opacity 1 − 1.15·e: the curves below, exactly
       const vh = viewportHeight(), end = 0.8, range = end * vh;
       const ease = (s: number) => (Math.min(s, end) / end) ** 2;
-      const tag = scrollTag("shear");
       const timeline = `animation-timeline:scroll(root block),scroll(root block);animation-range:0px ${range}px`;
-      let css = scrollKeyframes(`${tag}o`, { breaks: [end / Math.sqrt(1.15)], f: (s) => Math.max(0, 1 - ease(s) * 1.15), css: (v) => `opacity:${cssNum(Math.max(FADED, v))}` }, vh, range);
+      let css = scrollKeyframes(`${TAG}o`, { breaks: [end / Math.sqrt(1.15)], f: (s) => Math.max(0, 1 - ease(s) * 1.15), css: (v) => `opacity:${cssNum(Math.max(FADED, v))}` }, vh, range);
       inners.forEach((el, i) => {
         const [sx, sy, sr] = vec[i];
-        const name = `${tag}-${i}`;
+        const name = `${TAG}-${i}`;
         css += scrollKeyframes(name, { breaks: [], f: ease, css: (e) => `transform:translate(${cssNum(sx * e)}px,${cssNum(sy * e)}px) rotate(${cssNum(sr * e)}deg)` }, vh, range);
-        css += `[data-shear="${name}"]{animation:${name} linear both,${tag}o linear both;${timeline}}`;
-        el.dataset.shear = name;
+        css += `[data-shear="${name}"]{animation:${name} linear both,${TAG}o linear both;${timeline}}`;
       });
-      const sheet = styleSheet();
-      sheet.set(css);
+      const sheet = styleSheet("shear");
+      const tag = sheet.set(css);
+      inners.forEach((el, i) => { el.dataset.shear = `${tag}-${i}`; });
       return () => {
         sheet.remove();
         inners.forEach((el) => { el.dataset.shear = ""; });
@@ -151,7 +150,9 @@ export default function KineticName() {
                     ? "translate(0px, 0px) rotate(0deg)"
                     : `translate(${s.dx}px, ${s.dy}px) rotate(${s.rot}deg)`,
                   opacity: entryDone ? 1 : 0,
-                  filter: entryDone ? "blur(0px)" : "blur(3px)",
+                  // "none", not "blur(0px)": it eases the same, and then the
+                  // letters stop costing a render pass each on every frame
+                  filter: entryDone ? "none" : "blur(3px)",
                   transition: `transform 900ms cubic-bezier(0.16, 1, 0.3, 1) ${s.delay}ms, opacity 700ms linear ${s.delay}ms, filter 900ms linear ${s.delay}ms`,
                 };
             return (

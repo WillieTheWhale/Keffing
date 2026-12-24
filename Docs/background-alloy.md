@@ -148,3 +148,104 @@ BasicDNS to Cloudflare for it (same website records, DNS only); a catch-all forw
 main (`.github/workflows/deploy.yml`); Cloudflare Workers Builds redeploys the Worker on pushes to
 main that touch `workers/contact-form/`.
 
+## Performance pass (2026-12-24)
+
+Goal: faster loading, higher frame rates and less lag on weak laptops and phones without changing
+the look, and a canvas that is no longer pixelated on phones.
+
+**Engine.** `engine.ts` draws with WebGL2 directly (`gl.ts`) instead of three.js, with the same
+shaders. three.js is now only loaded for the Mii and the Hardware page. The engine leaves out what
+can't reach a pixel: stretches of a mesh outside the frame (`BOX` culling boxes from `build.ts`),
+blending where a piece is fully opaque, the empty margins of the glow, and whole frames with
+nothing on them (the canvas is hidden then). Draw order is unchanged, so the frame is too.
+
+**Loading order.** `prepare()` starts the downloads and the geometry worker as soon as a page's
+script runs. Two gates in `bus.ts` hold back what isn't needed yet: `lit` (the first screen is
+complete) releases pictures further down, `calm` (nothing on screen is mid-animation) releases the
+Mii. The first scroll opens both, and so does opening the page somewhere further down. On a visit that
+starts on an inner page, what's on its first screen (the cover, the sheet of a document) has the line to
+itself: the background's pictures wait for it (`useTurn`), for 8 s at most.
+
+**Sharpness on phones and tablets.** The lite canvas was drawn at 1.5× at most; now it's drawn at
+the screen's own pixel ratio, up to 3×, if the GPU can afford it. `Background.tsx` times it before
+first light (`tune`), again at rest if that came out short (`look`), and steps down while the page
+moves if the GPU falls behind (`watch`). It never goes below the old 1.5×.
+
+**Moving things.** Whenever a script writes a `transform`, Chrome puts all the page's layers together
+again, however small the thing that moved. The print layout, the canvas's carry and the finale's zoom
+now go through `lib/steps.ts` instead: in Chrome a paused animation is stepped to the same place, which
+shows the same pixels and leaves the layers alone (other browsers get the written style, as before).
+Generated keyframes (`lib/scrollTimeline.ts`) are only written again if they changed. On phones the
+section rail keeps its width while its ticks change length.
+
+**Smaller things.** The line under "scroll" costs half as much per frame and stops when it's out of
+view; the hero's letters no longer cost a render pass each; background images were repacked without
+loss (identical pixels); leaving a page frees its canvases at once; `/resume` and `/CV` build their
+artwork once instead of twice.
+
+**Fixed on the way.**
+- The space kept clear around the hero's name was measured on timers only, so scrolling away right
+  after the loader opened (or a very slow start) left the chrome washed out and some prints missing for
+  the whole visit. It's now measured again once the letters have landed.
+- Reloading in the middle of the page. It came back to the wrong place, because the Mii's space was
+  missing at first (`MiiStill` now holds it); the rail said "01" until the next scroll (`LenisProvider`
+  now also asks when it measures); in the finale the print layer zoomed from a wrong point for a moment
+  (the engine aims its camera before it's ready), and the page's own sky could stay on behind the
+  canvas's (`alloyBus.onFinale`).
+
+**Measured** (headless Chrome on an M4 Max, old and new alternating; medians of seven visits for the home
+page's loading, three for the inner pages', six for scrolling, two at rest):
+
+| | old | new |
+|---|---|---|
+| Phone, 1.6 Mbps, CPU ÷4: page opens / chrome on screen | 7.5 s / 13.3 s | 5.6 s / 5.6 s |
+| downloaded before the chrome | 2142 KB | 848 KB |
+| Laptop, 10 Mbps, CPU ÷4: page opens / chrome on screen | 3.8 s / 3.7 s | 2.9 s / 1.9 s |
+| downloaded before the chrome | 3236 KB | 1498 KB |
+| Scrolling the home page, CPU ÷10: laptop / phone | 38 / 33 fps | 48 / 48 fps |
+| Main thread busy at rest, CPU ÷6: laptop / phone | 47 % / 61 % | 26 % / 37 % |
+| Phone, 1.6 Mbps, CPU ÷4: `/work/bragg-peak`, largest picture | 7.4 s | 5.1 s |
+| Phone, 1.6 Mbps, CPU ÷4: `/resume`, the sheet | 5.0 s | 4.4 s |
+
+GPU time per frame falls most where there's most to draw: at the top and at the contact section, by
+a fifth to a third on a 2× laptop. That was measured on an Apple GPU and comes partly from how Apple's chips
+skip hidden surfaces. A phone's canvas at 3× costs the GPU about what 1.5× did before. Drawn without any GPU
+(SwiftShader), a frame takes about as long as before.
+
+**Verified** with frozen-clock captures of every page type at five sizes (127 shots, SwiftShader): 96
+bit-identical to a capture of the old build. The rest differ only where the old build also differs
+from itself: the Mii's pose, the rail numerals, photos that Chrome rescales a little differently from
+visit to visit, ±1 in whole raster tiles. Two more only show up when drawn in software: a softer AI Safety
+cover (on a real GPU it was equally sharp in all 144 visits compared) and the first Hardware model, which the
+old captures hadn't drawn yet. Also compared: fractional pixel ratios (1.25, 1.5, 2.625), reloads
+at every section, first visits with the loader on a real GPU, macOS WebKit, and the screen of an iPhone 17 Pro
+simulator (iOS 26.2) on the home page and five inner pages. Two things did change by a hair: the edges
+of the hero's letters while they shear apart, and on an iPhone the last third of a pixel of one hairline
+frame, both by at most 2 of 255. Not tested: Firefox, and real phones.
+
+**Good to know**
+- Compare at fractional pixel ratios too (1.25, 1.5, 2.625), and after a reload in the middle of the
+  page. Both showed real differences that scrolled captures at 1× to 3× didn't.
+- Chrome draws a big picture softer if it has `decoding="async"` and arrives after the first paint. The
+  project covers load late now, so in Chrome they go without it.
+- A layer (`will-change: transform`) keeps the zoom and the sub-pixel place it was first drawn at.
+- Text mustn't be moved by an animation the browser runs itself: between two pixels it turns soft. An
+  animated opacity, even of exactly 1, resamples what's in it.
+- At fractional ratios the paper's fine lines can round differently from visit to visit (up to 4 of 255),
+  depending on the size of Chrome's raster tiles.
+- An SVG shape sits half a px higher in Safari than a scaled box in the same place. The CSS minifier
+  shortens lengths (90.953125px → 90.9531px), which can move a thing by 1/64 px.
+- framer-motion runs a `scaleY` on the main thread but a whole `transform` on the compositor, and
+  there a single `ease` spans all keyframes: pass one easing per segment.
+- The same photo can come out slightly softer or crisper in Chrome depending on when it loaded. Compare
+  against several captures of the old build, not one.
+- The Hardware page's coarse pixels are intended (PS2-style models), on phones too.
+- Safari rounds an enlarged RGB picture differently from a greyscale one (±1), so the paper's grain stays a
+  greyscale PNG. Packed without row filters it's as small as a WebP: `save_grey` in `make_panels.py`.
+- On a desktop GPU, Chrome shrinks the grain differently (±1) depending on whether it was there at the first
+  paint. Both versions occur on the old build as well. SwiftShader doesn't show this.
+- On an iPhone the sky panels come out in one of two versions (up to 9 of 255 apart), on the old build too.
+  WebKit's own page snapshots can differ from what's on the screen, so compare the simulator's screen
+  (`xcrun simctl io <device> screenshot`).
+- `graphite-nucleus.png` and `graphite-contact.png` were replaced by lossless WebP versions and are no
+  longer used.

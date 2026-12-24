@@ -33,7 +33,8 @@ import { useStore } from "@/lib/store";
 import { scrollToSection } from "@/lib/scroll";
 import { CONTACT_EMAIL } from "@/lib/contact";
 import { track } from "@/lib/analytics";
-import { alloyBus, BREATH, END_SKY } from "./bus";
+import { END_SKY } from "./assets";
+import { alloyBus, BREATH } from "./bus";
 import LeaveMessage from "./LeaveMessage";
 import css from "./Dive.module.css";
 
@@ -462,6 +463,7 @@ export default function Dive() {
     tl.x = g0.d; th.x = g0.q;
     alloyBus.dive = reducedMotion ? 0 : g0.d;
     alloyBus.diveLive = true;
+    alloyBus.onFinale = kick;
     render(performance.now());
     kick();
     return () => {
@@ -479,6 +481,7 @@ export default function Dive() {
       kickRef.current = () => {};
       alloyBus.dive = 0;
       alloyBus.diveLive = false;
+      alloyBus.onFinale = null;
     };
   }, [reducedMotion, scatter]);
 
@@ -493,7 +496,7 @@ export default function Dive() {
         {/* DOM sky: reduced motion / no WebGL. The canvas carries it otherwise. */}
         <div ref={skyRef} className={css.sky} aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={END_SKY} alt="" decoding="async" loading="lazy" />
+          <img src={END_SKY.full} alt="" decoding="async" loading="lazy" />
           <div ref={breathRef} className={css.breath} style={{ opacity: 0, ["--breath" as string]: String(BREATH) }} />
         </div>
 

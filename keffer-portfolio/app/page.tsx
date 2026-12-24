@@ -13,15 +13,17 @@ import StuffSection from "@/components/overlay/sections/StuffSection";
 import ExperienceSection from "@/components/overlay/sections/ExperienceSection";
 import ContactSection from "@/components/overlay/sections/ContactSection";
 import Dive from "@/components/background/Dive";
+import { prepare } from "@/components/background/prepare";
 
 // The ALLOY background (components/background): liquid chrome and glass with
-// drawn porcelain in one three.js world, over its own paper, sky panels and
+// drawn porcelain in one WebGL world, over its own paper, sky panels and
 // print layout. It replaces the old line canvas and the stock ambient layers
 // on the home page; detail pages still use SeededPageShell / DocumentPage.
 const Background = dynamic(() => import("@/components/background/Background"), {
   ssr: false,
   loading: () => null,
 });
+prepare("home");
 
 export default function Home() {
   return (

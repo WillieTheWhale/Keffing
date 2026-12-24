@@ -8,6 +8,7 @@ import { useViewport } from "@/hooks/useViewport";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import Veil, { openVeil } from "@/components/shared/Veil";
 import type { PageKind } from "@/components/background/pieces";
+import { prepare } from "@/components/background/prepare";
 
 // The home page's ALLOY background, in its page arrangement (pieces.ts
 // pageGroups, layout2d pageItems): a mass by the title in the free top
@@ -16,6 +17,7 @@ const Background = dynamic(() => import("@/components/background/Background"), {
   ssr: false,
   loading: () => null,
 });
+prepare("inner");
 
 /**
  * Shared shell for the inner pages (project and experience files, the My

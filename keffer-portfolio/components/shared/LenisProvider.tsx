@@ -39,10 +39,6 @@ export default function LenisProvider({
       updateActiveSection(e.progress);
     });
 
-    // the section in view before this mount's first measurement
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    updateActiveSection(Math.min(1, window.scrollY / maxScroll));
-
     let raf = 0;
     function frame(time: number) {
       lenis.raf(time);
@@ -52,8 +48,13 @@ export default function LenisProvider({
 
     // Align the section bands with real section positions. Fonts/images can
     // shift layout after mount, so measure again shortly after load and on
-    // resize.
-    const remeasure = () => deriveSectionBandsFromDOM();
+    // resize. (Also tells which section is in view if nothing has scrolled
+    // since: the page may have been opened, or reloaded, in the middle.)
+    const remeasure = () => {
+      deriveSectionBandsFromDOM();
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      updateActiveSection(Math.min(1, window.scrollY / maxScroll));
+    };
     remeasure();
     const t1 = setTimeout(remeasure, 600);
     const t2 = setTimeout(remeasure, 2500);

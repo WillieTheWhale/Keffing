@@ -517,9 +517,28 @@ body {
 @media (max-width: 640px) {
   .section-rail-item { height: 22px; }
   .section-rail-num { display: none; }
+  /* Two ticks change length when the section does. The rail keeps its full width
+     through that, and its labels, while they aren't shown, go straight to where
+     they'll end up (100% is 50px, or 68px with the long tick): for a fixed box
+     or a label that moves, seen or not, Chrome puts all the page's layers
+     together again, every frame. Everything in the rail hangs from the right, so
+     nothing you can see is anywhere else for it. (Not on wide screens: the
+     numbers there move with their ticks, so nothing would be won.) */
+  .section-rail.tuned { min-width: 68px; }
+  .section-rail-label {
+    right: 50px;
+    transition: opacity 200ms linear, transform 300ms var(--ease-reveal), right 0s 300ms;
+  }
+  .section-rail-item.on .section-rail-label { right: 68px; }
+  .section-rail-item:hover .section-rail-label,
+  .section-rail-item:focus-visible .section-rail-label {
+    right: 100%;
+    transition: opacity 200ms linear, transform 300ms var(--ease-reveal);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .section-rail-num, .section-rail-tick, .section-rail-label { transition: none; }
+  .section-rail-num, .section-rail-tick, .section-rail-label,
+  .section-rail-item:is(:hover, :focus-visible) .section-rail-label { transition: none; }
 }
 
 /* ===========================

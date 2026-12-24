@@ -9,6 +9,8 @@ import { useStore } from "@/lib/store";
 import { SKY_PHOTOS } from "@/lib/fragments";
 import { hashSlug } from "@/lib/generative";
 import { openVeil } from "@/components/shared/Veil";
+import { useLit } from "@/components/background/bus";
+import { CHROMIUM } from "@/lib/steps";
 
 /**
  * Project card as a file: a screen-printed photograph (straight-cut, with
@@ -36,6 +38,7 @@ export default function ProjectCard({
 }: ProjectCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const lit = useLit(); // the covers wait for the first screen
   const deviceTier = useStore((s) => s.deviceTier);
   const router = useRouter();
   const isMobile = deviceTier === "mobile";
@@ -83,11 +86,13 @@ export default function ProjectCard({
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={coverImage}
+          src={lit ? coverImage : undefined}
           alt={coverImageAlt}
           className="w-full h-full object-cover"
           loading="lazy"
-          decoding="async"
+          // (Chrome draws a picture softer if it's decoded apart from the page
+          // and arrives after the first paint, as these do)
+          decoding={lit && CHROMIUM ? "auto" : "async"}
           draggable={false}
         />
         {project.image && (
@@ -100,6 +105,7 @@ export default function ProjectCard({
               src={project.image}
               alt=""
               style={{ width: 24, height: 24, objectFit: "contain" }}
+              loading="lazy"
               decoding="async"
               draggable={false}
             />
